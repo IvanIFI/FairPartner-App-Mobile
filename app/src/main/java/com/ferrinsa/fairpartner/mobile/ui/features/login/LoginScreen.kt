@@ -1,0 +1,40 @@
+package com.ferrinsa.fairpartner.mobile.ui.features.login
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
+
+@Composable
+fun LoginScreen(viewModel: LoginViewModel = hiltViewModel()) {
+
+    LoginScreenContent(
+        email = viewModel.email,
+        password = viewModel.password,
+        uiState = viewModel.uiState,
+        onEmailChange = viewModel::onEmailChange,
+        onPasswordChange = viewModel::onPasswordChange,
+        onLogin = { viewModel.login() }
+    )
+
+}
+
+@Preview(
+    showBackground = true,
+    apiLevel = 33
+)
+@Composable
+fun LoginScreenPreview() {
+
+    FairPartnerTheme {
+        LoginScreenContent(
+            email = "ivan@example.com",
+            password = "1234",
+            uiState = UiState.Error("Error de ejemplo"),
+            onEmailChange = {},
+            onPasswordChange = {},
+            onLogin = {}
+        )
+    }
+}
