@@ -1,6 +1,6 @@
 package com.ferrinsa.fairpartner.mobile.data.remote.mappers
 
-import com.ferrinsa.fairpartner.mobile.data.remote.dtos.LoginResponseDto
+import com.ferrinsa.fairpartner.mobile.data.remote.dtos.auth.LoginResponseDto
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 
 fun LoginResponseDto.toUser(): User {

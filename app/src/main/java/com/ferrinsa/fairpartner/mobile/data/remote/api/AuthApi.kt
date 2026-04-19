@@ -1,7 +1,7 @@
 package com.ferrinsa.fairpartner.mobile.data.remote.api
 
-import com.ferrinsa.fairpartner.mobile.data.remote.dtos.LoginRequestDto
-import com.ferrinsa.fairpartner.mobile.data.remote.dtos.LoginResponseDto
+import com.ferrinsa.fairpartner.mobile.data.remote.dtos.auth.LoginRequestDto
+import com.ferrinsa.fairpartner.mobile.data.remote.dtos.auth.LoginResponseDto
 import retrofit2.http.Body
 import retrofit2.http.POST
 

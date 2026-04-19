@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.data.remote.dtos
+package com.ferrinsa.fairpartner.mobile.data.remote.dtos.auth
 
 data class LoginResponseDto(
     val id: Long,

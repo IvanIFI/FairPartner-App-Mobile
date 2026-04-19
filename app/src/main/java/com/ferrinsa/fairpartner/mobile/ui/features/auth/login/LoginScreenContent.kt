@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.login
+package com.ferrinsa.fairpartner.mobile.ui.features.auth.login
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

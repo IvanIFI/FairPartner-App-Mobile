@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.login
+package com.ferrinsa.fairpartner.mobile.ui.features.auth.login
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

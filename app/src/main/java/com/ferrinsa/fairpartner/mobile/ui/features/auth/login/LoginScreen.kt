@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.login
+package com.ferrinsa.fairpartner.mobile.ui.features.auth.login
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,7 +26,6 @@ fun LoginScreen(viewModel: LoginViewModel = hiltViewModel()) {
 )
 @Composable
 fun LoginScreenPreview() {
-
     FairPartnerTheme {
         LoginScreenContent(
             email = "ivan@example.com",
