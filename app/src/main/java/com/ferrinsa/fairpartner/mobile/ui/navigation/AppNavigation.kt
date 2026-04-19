@@ -4,9 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
+import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.ExpenseGroupScreen
 
 @Composable
 fun AppNavigation() {
+
+    //TODO: Implementar el token para que no siempre empiece el login
 
     val navController = rememberNavController()
 
@@ -15,23 +20,32 @@ fun AppNavigation() {
         startDestination = NavRoutes.Login.route
     ) {
 
-        // AUTH
         composable(NavRoutes.Login.route) {
-            // TODO LoginScreen
+            LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate(NavRoutes.Groups.route) {
+                        popUpTo(NavRoutes.Login.route) { inclusive = true }
+                    }
+                }
+            )
         }
 
         composable(NavRoutes.Register.route) {
             // TODO RegisterScreen
         }
 
-        // ACCOUNT
         composable(NavRoutes.Account.route) {
             // TODO AccountScreen
         }
 
-        // GROUPS
         composable(NavRoutes.Groups.route) {
-            // TODO ExpenseGroupScreen
+            MainScaffold(
+                onProfileClick = {
+                    // TODO navegación perfil
+                }
+            ) {
+                ExpenseGroupScreen()
+            }
         }
 
         composable(NavRoutes.CreateGroup.route) {
@@ -46,7 +60,6 @@ fun AppNavigation() {
             // TODO UpdateGroupScreen
         }
 
-        // EXPENSES
         composable(NavRoutes.Expenses.route) {
             // TODO ExpensesScreen
         }
@@ -63,12 +76,10 @@ fun AppNavigation() {
             // TODO UpdateExpenseScreen
         }
 
-        // INVITATION
         composable(NavRoutes.Invitation.route) {
             // TODO InvitationScreen
         }
 
-        // SETTLEMENT
         composable(NavRoutes.Settlement.route) {
             // TODO SettlementScreen
         }

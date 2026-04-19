@@ -1,13 +1,18 @@
 package com.ferrinsa.fairpartner.mobile.ui.features.auth.login
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
-fun LoginScreen(viewModel: LoginViewModel = hiltViewModel()) {
+fun LoginScreen(
+    viewModel: LoginViewModel = hiltViewModel(),
+    onLoginSuccess: () -> Unit
+) {
+    val uiState = viewModel.uiState
 
     LoginScreenContent(
         email = viewModel.email,
@@ -17,6 +22,12 @@ fun LoginScreen(viewModel: LoginViewModel = hiltViewModel()) {
         onPasswordChange = viewModel::onPasswordChange,
         onLogin = { viewModel.login() }
     )
+
+    if (uiState is UiState.Success) {
+        LaunchedEffect(Unit) {
+            onLoginSuccess()
+        }
+    }
 
 }
 
