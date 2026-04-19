@@ -76,6 +76,7 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.logging.interceptor)
     implementation(libs.timber)
+    implementation(libs.androidx.material)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
