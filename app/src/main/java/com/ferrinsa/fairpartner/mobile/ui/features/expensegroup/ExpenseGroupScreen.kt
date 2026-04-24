@@ -9,11 +9,13 @@ import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
 fun ExpenseGroupScreen(
-    viewModel: ExpenseGroupViewModel = hiltViewModel()
+    viewModel: ExpenseGroupViewModel = hiltViewModel(),
+    onGroupClick: (ExpenseGroup) -> Unit
 ) {
     ExpenseGroupScreenContent(
         uiState = viewModel.uiState,
-        onLoad = { viewModel.loadGroups() }
+        onLoad = { viewModel.loadGroups() },
+        onGroupClick = onGroupClick
     )
 }
 
@@ -28,7 +30,8 @@ fun ExpenseGroupPreview() {
                     ExpenseGroup(2, "Grupo 2", "Descripción", null, emptyList())
                 )
             ),
-            onLoad = {}
+            onLoad = {},
+            onGroupClick = {}
         )
     }
 }

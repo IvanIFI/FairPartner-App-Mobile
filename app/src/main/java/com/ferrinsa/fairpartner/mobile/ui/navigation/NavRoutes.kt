@@ -1,5 +1,7 @@
 package com.ferrinsa.fairpartner.mobile.ui.navigation
 
+import android.net.Uri
+
 sealed class NavRoutes(val route: String) {
 
     data object Register : NavRoutes("register")
@@ -7,12 +9,18 @@ sealed class NavRoutes(val route: String) {
 
     data object Account : NavRoutes("account")
 
+    //EXPENSES GROUP ROUTES
     data object Groups : NavRoutes("groups")
     data object CreateGroup : NavRoutes("create_group")
     data object DetailGroup : NavRoutes("detail_group")
     data object UpdateGroup : NavRoutes("update_group")
 
-    data object Expenses : NavRoutes("expenses")
+    //EXPENSES ROUTES
+    data object Expenses : NavRoutes("expenses/{groupId}/{groupName}") {
+        fun createRoute(groupId: Long, groupName: String): String {
+            return "expenses/$groupId/${Uri.encode(groupName)}"
+        }
+    }
     data object CreateExpense : NavRoutes("create_expense")
     data object DetailExpense : NavRoutes("detail_expense")
     data object UpdateExpense : NavRoutes("update_expense")

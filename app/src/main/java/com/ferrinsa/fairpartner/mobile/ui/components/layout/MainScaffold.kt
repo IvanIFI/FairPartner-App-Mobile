@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.ferrinsa.fairpartner.mobile.ui.common.FabConfig
 
 @Composable
 fun MainScaffold(
     onProfileClick: () -> Unit = {},
+    fabConfig: FabConfig? = null,
     content: @Composable () -> Unit
 ) {
     Scaffold(
@@ -17,6 +19,14 @@ fun MainScaffold(
             MainTopBar(
                 onProfileClick = onProfileClick
             )
+        },
+        floatingActionButton = {
+            fabConfig?.let {
+                FairPartnerFab(
+                    text = it.text,
+                    onClick = it.onClick
+                )
+            }
         }
     ) { paddingValues ->
         Box(

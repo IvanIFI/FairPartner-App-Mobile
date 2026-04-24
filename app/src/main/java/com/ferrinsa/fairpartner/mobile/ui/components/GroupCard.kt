@@ -17,11 +17,13 @@ import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 
 @Composable
-fun GroupCard(group: ExpenseGroup) {
-
+fun GroupCard(
+    group: ExpenseGroup,
+    onClick: () -> Unit
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        onClick = { /* TODO navegar */ }
+        onClick = onClick
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -33,7 +35,6 @@ fun GroupCard(group: ExpenseGroup) {
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    //TODO: Mapearlo con el icono del dto
                     imageVector = Icons.Default.Group,
                     contentDescription = UIConstants.GROUP_CARD,
                     modifier = Modifier.size(50.dp)

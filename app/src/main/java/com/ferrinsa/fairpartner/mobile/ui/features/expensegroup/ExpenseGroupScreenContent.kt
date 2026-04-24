@@ -9,17 +9,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
-import com.ferrinsa.fairpartner.mobile.ui.components.FairPartnerFab
 import com.ferrinsa.fairpartner.mobile.ui.components.GroupCard
 import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
 
@@ -27,7 +23,8 @@ import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
 @Composable
 fun ExpenseGroupScreenContent(
     uiState: UiState<List<ExpenseGroup>>,
-    onLoad: () -> Unit
+    onLoad: () -> Unit,
+    onGroupClick: (ExpenseGroup) -> Unit
 ) {
 
     val isRefreshing = uiState is UiState.Loading
@@ -55,24 +52,25 @@ fun ExpenseGroupScreenContent(
                     onRetry = { onLoad() }
                 )
             }
-            is UiState.Success -> GroupList(groups = uiState.data)
+
+            is UiState.Success -> {
+                GroupList(
+                    groups = uiState.data,
+                    onGroupClick = onGroupClick
+                )
+            }
+
             else -> {}
         }
-
-        FairPartnerFab(
-            text = UIConstants.FAB_NEW_GROUP,
-            onClick = { /* TODO: navegación */ },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(16.dp)
-        )
 
     }
 }
 
 @Composable
-fun GroupList(groups: List<ExpenseGroup>) {
-
+fun GroupList(
+    groups: List<ExpenseGroup>,
+    onGroupClick: (ExpenseGroup) -> Unit
+) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -80,7 +78,10 @@ fun GroupList(groups: List<ExpenseGroup>) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(groups) { group ->
-            GroupCard(group)
+            GroupCard(
+                group = group,
+                onClick = { onGroupClick(group) }
+            )
         }
     }
 }

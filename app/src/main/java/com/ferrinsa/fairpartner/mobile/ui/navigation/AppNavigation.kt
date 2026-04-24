@@ -1,11 +1,17 @@
 package com.ferrinsa.fairpartner.mobile.ui.navigation
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
+import com.ferrinsa.fairpartner.mobile.ui.common.FabConfig
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expense.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.ExpenseGroupScreen
 
 @Composable
@@ -40,13 +46,23 @@ fun AppNavigation() {
 
         composable(NavRoutes.Groups.route) {
             MainScaffold(
-                onProfileClick = {
-                    // TODO navegación perfil
-                }
+                fabConfig = FabConfig(
+                    text = UIConstants.FAB_NEW_GROUP,
+                    onClick = {
+                        navController.navigate(NavRoutes.CreateGroup.route)
+                    }
+                )
             ) {
-                ExpenseGroupScreen()
+                ExpenseGroupScreen(
+                    onGroupClick = { group ->
+                        navController.navigate(
+                            NavRoutes.Expenses.createRoute(group.id, group.name)
+                        )
+                    }
+                )
             }
         }
+
 
         composable(NavRoutes.CreateGroup.route) {
             // TODO CreateGroupScreen
@@ -60,8 +76,36 @@ fun AppNavigation() {
             // TODO UpdateGroupScreen
         }
 
-        composable(NavRoutes.Expenses.route) {
-            // TODO ExpensesScreen
+        composable(
+            route = NavRoutes.Expenses.route,
+            arguments = listOf(
+                navArgument("groupId") { type = NavType.LongType },
+                navArgument("groupName") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+
+            val groupId = backStackEntry.arguments?.getLong("groupId") ?: 0L
+
+            val groupName = Uri.decode(
+                backStackEntry.arguments?.getString("groupName") ?: ""
+            )
+
+            MainScaffold(
+                fabConfig = FabConfig(
+                    text = UIConstants.FAB_NEW_EXPENSE,
+                    onClick = {
+                        navController.navigate(NavRoutes.CreateExpense.route)
+                    }
+                )
+            ) {
+                ExpenseScreen(
+                    groupId = groupId,
+                    groupName = groupName,
+                    onSettleClick = {
+                        navController.navigate(NavRoutes.Settlement.route)
+                    }
+                )
+            }
         }
 
         composable(NavRoutes.CreateExpense.route) {
