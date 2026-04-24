@@ -13,6 +13,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import timber.log.Timber
 import javax.inject.Singleton
 import com.ferrinsa.fairpartner.mobile.BuildConfig
+import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseApi
 import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseGroupApi
 import com.ferrinsa.fairpartner.mobile.data.remote.interceptor.AuthInterceptor
 
@@ -66,6 +67,12 @@ object NetworkModule {
     @Singleton
     fun provideExpenseGroupApi(retrofit: Retrofit): ExpenseGroupApi {
         return retrofit.create(ExpenseGroupApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideExpenseApi(retrofit: Retrofit): ExpenseApi {
+        return retrofit.create(ExpenseApi::class.java)
     }
 
 
