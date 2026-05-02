@@ -8,4 +8,10 @@ interface SettlementRepository {
 
     suspend fun getSettlementById(settlementId: Long): Settlement
 
+    suspend fun createSettlement(
+        expenseGroupId: Long,
+        toUserId: Long,
+        amount: Double
+    ): Settlement
+
 }
