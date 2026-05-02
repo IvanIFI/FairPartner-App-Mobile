@@ -8,4 +8,10 @@ interface ExpenseGroupRepository {
 
     suspend fun getGroupById(groupId: Long): ExpenseGroup
 
+    suspend fun createGroup(
+        name: String,
+        description: String,
+        icon: String
+    )
+
 }

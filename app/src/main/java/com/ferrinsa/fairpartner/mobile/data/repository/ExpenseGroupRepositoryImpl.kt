@@ -1,6 +1,7 @@
 package com.ferrinsa.fairpartner.mobile.data.repository
 
 import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseGroupApi
+import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expensegroup.CreateGroupRequestDto
 import com.ferrinsa.fairpartner.mobile.data.remote.mappers.toDomain
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseGroupRepository
@@ -15,6 +16,16 @@ class ExpenseGroupRepositoryImpl @Inject constructor(private val api: ExpenseGro
 
     override suspend fun getGroupById(groupId: Long): ExpenseGroup {
         return api.getGroupById(groupId).toDomain()
+    }
+
+    override suspend fun createGroup(
+        name: String,
+        description: String,
+        icon: String
+    ) {
+        api.createGroup(
+            CreateGroupRequestDto(name, description, icon)
+        )
     }
 
 }

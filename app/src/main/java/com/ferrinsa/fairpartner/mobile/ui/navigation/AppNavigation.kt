@@ -13,7 +13,8 @@ import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
-import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.ExpenseGroupScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupslist.ExpenseGroupScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.newexpensegroup.NewExpenseGroupScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.settlement.newsettlement.NewSettlementScreen
 
 @Composable
@@ -67,7 +68,9 @@ fun AppNavigation() {
 
 
         composable(NavRoutes.CreateGroup.route) {
-            // TODO CreateGroupScreen
+            NewExpenseGroupScreen(
+                onBack = { navController.popBackStack() }
+            )
         }
 
         composable(NavRoutes.DetailGroup.route) {
