@@ -48,4 +48,8 @@ class ExpenseRepositoryImpl @Inject constructor(private val api: ExpenseApi) : E
         return api.getExpenseById(expenseId).toDomain()
     }
 
+    override suspend fun deleteExpense(expenseId: Long) {
+        api.deleteExpense(expenseId)
+    }
+
 }

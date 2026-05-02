@@ -7,6 +7,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseShareDetail
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import com.ferrinsa.fairpartner.mobile.ui.components.ConfirmDeleteDialog
 import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
 import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
@@ -18,9 +19,25 @@ fun ExpenseDetailScreen(
     onBack: () -> Unit
 ) {
     val uiState = viewModel.uiState
+    val showDialog = viewModel.showDeleteDialog
 
     LaunchedEffect(expenseId) {
         viewModel.loadExpense(expenseId)
+    }
+
+    if (showDialog) {
+        ConfirmDeleteDialog(
+            title = "Eliminar gasto",
+            message = "¿Seguro que quieres eliminar este gasto?",
+            onConfirm = {
+                viewModel.onDeleteDismiss()
+                viewModel.deleteExpense(expenseId)
+                onBack()
+            },
+            onDismiss = {
+                viewModel.onDeleteDismiss()
+            }
+        )
     }
 
     when (uiState) {
@@ -36,8 +53,8 @@ fun ExpenseDetailScreen(
         is UiState.Success -> {
             ExpenseDetailScreenContent(
                 expense = uiState.data,
-                onDeleteClick = { /* TODO */ },
-                onEditClick = { /* opcional */ }
+                onDeleteClick = { viewModel.onDeleteClick() },
+                onEditClick = { /* TODO */ }
             )
         }
 

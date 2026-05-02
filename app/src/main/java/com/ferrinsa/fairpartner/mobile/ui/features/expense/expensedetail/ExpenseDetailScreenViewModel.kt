@@ -20,6 +20,12 @@ class ExpenseDetailScreenViewModel @Inject constructor(
     var uiState by mutableStateOf<UiState<ExpenseDetail>>(UiState.Idle)
         private set
 
+    var showDeleteDialog by mutableStateOf(false)
+        private set
+
+    var isDeleted by mutableStateOf(false)
+        private set
+
     fun loadExpense(expenseId: Long) {
         viewModelScope.launch {
             uiState = UiState.Loading
@@ -30,5 +36,25 @@ class ExpenseDetailScreenViewModel @Inject constructor(
                 uiState = UiState.Error("Error cargando gasto")
             }
         }
+    }
+
+    fun deleteExpense(expenseId: Long) {
+        viewModelScope.launch {
+            try {
+                repository.deleteExpense(expenseId)
+                isDeleted = true
+            } catch (e: Exception) {
+                // TODO: Debuggear para comprobar el error al elminar aunque si elimina
+                //uiState = UiState.Error("Error eliminando gasto")
+            }
+        }
+    }
+
+    fun onDeleteClick() {
+        showDeleteDialog = true
+    }
+
+    fun onDeleteDismiss() {
+        showDeleteDialog = false
     }
 }

@@ -20,4 +20,6 @@ interface ExpenseRepository {
 
     suspend fun getExpenseById(expenseId: Long): ExpenseDetail
 
+    suspend fun deleteExpense(expenseId: Long)
+
 }
