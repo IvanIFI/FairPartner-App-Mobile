@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup
+package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupslist
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview

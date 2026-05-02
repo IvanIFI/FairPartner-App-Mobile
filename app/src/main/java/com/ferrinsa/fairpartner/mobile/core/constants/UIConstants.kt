@@ -26,7 +26,7 @@ object UIConstants {
 
     const val SELECT_PAYER_TITLE = "Seleccionar pagador"
     const val SELECT_PAY_TYPE_TITLE = "Tipo de reparto"
-    const val EQUAL_TYPE_PAY = "Igualitario"
+    const val EQUAL_TYPE_PAY = "A partes iguales"
     const val MANUAL_TYPE_PAY = "Manual"
     const val CONFIRM_BUTTON_CONFIG_PAYER = "Confirmar"
 
