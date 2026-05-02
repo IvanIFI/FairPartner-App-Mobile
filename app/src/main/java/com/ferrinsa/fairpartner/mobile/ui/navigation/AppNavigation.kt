@@ -14,6 +14,7 @@ import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.ExpenseGroupScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.settlement.newsettlement.NewSettlementScreen
 
 @Composable
 fun AppNavigation() {
@@ -105,7 +106,7 @@ fun AppNavigation() {
                     groupId = groupId,
                     groupName = groupName,
                     onSettleClick = {
-                        navController.navigate(NavRoutes.Settlement.route)
+                        navController.navigate(NavRoutes.CreateSettlement.createRoute(groupId))
                     }
                 )
             }
@@ -139,8 +140,18 @@ fun AppNavigation() {
             // TODO InvitationScreen
         }
 
-        composable(NavRoutes.Settlement.route) {
-            // TODO SettlementScreen
+        composable(
+            route = NavRoutes.CreateSettlement.route,
+            arguments = listOf(navArgument("groupId") { type = NavType.LongType })
+        ) { backStackEntry ->
+
+            val groupId = backStackEntry.arguments?.getLong("groupId") ?: return@composable
+
+            NewSettlementScreen(
+                groupId = groupId,
+                onBackClick = { navController.popBackStack() }
+            )
         }
     }
+
 }

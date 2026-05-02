@@ -31,5 +31,11 @@ sealed class NavRoutes(val route: String) {
 
     data object Invitation : NavRoutes("invitation")
 
-    data object Settlement : NavRoutes("settlement")
+    //SETTLEMENT ROUTES
+    data object CreateSettlement : NavRoutes("create_settlement/{groupId}") {
+        fun createRoute(groupId: Long): String {
+            return "create_settlement/$groupId"
+        }
+    }
+
 }
