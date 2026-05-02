@@ -21,7 +21,11 @@ sealed class NavRoutes(val route: String) {
             return "expenses/$groupId/${Uri.encode(groupName)}"
         }
     }
-    data object CreateExpense : NavRoutes("create_expense")
+    data object CreateExpense : NavRoutes("create_expense/{groupId}") {
+        fun createRoute(groupId: Long): String {
+            return "create_expense/$groupId"
+        }
+    }
     data object DetailExpense : NavRoutes("detail_expense")
     data object UpdateExpense : NavRoutes("update_expense")
 

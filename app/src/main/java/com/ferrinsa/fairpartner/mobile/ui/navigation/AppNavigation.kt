@@ -11,7 +11,8 @@ import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.common.FabConfig
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
-import com.ferrinsa.fairpartner.mobile.ui.features.expense.ExpenseScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expense.expenseslist.ExpenseScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.ExpenseGroupScreen
 
 @Composable
@@ -84,7 +85,7 @@ fun AppNavigation() {
             )
         ) { backStackEntry ->
 
-            val groupId = backStackEntry.arguments?.getLong("groupId") ?: 0L
+            val groupId = requireNotNull(backStackEntry.arguments?.getLong("groupId"))
 
             val groupName = Uri.decode(
                 backStackEntry.arguments?.getString("groupName") ?: ""
@@ -94,7 +95,9 @@ fun AppNavigation() {
                 fabConfig = FabConfig(
                     text = UIConstants.FAB_NEW_EXPENSE,
                     onClick = {
-                        navController.navigate(NavRoutes.CreateExpense.route)
+                        navController.navigate(
+                            NavRoutes.CreateExpense.createRoute(groupId)
+                        )
                     }
                 )
             ) {
@@ -108,8 +111,20 @@ fun AppNavigation() {
             }
         }
 
-        composable(NavRoutes.CreateExpense.route) {
-            // TODO CreateExpenseScreen
+        composable(
+            route = NavRoutes.CreateExpense.route,
+            arguments = listOf(
+                navArgument("groupId") { type = NavType.LongType }
+            )
+        ) { backStackEntry ->
+            val groupId = requireNotNull(backStackEntry.arguments?.getLong("groupId"))
+
+            NewExpenseScreen(
+                groupId = groupId,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
         }
 
         composable(NavRoutes.DetailExpense.route) {
