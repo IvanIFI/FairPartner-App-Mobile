@@ -19,9 +19,11 @@ import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 @Composable
 fun SettlementCard(
     settlement: Settlement,
+    onClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
+        onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f) // verde suave

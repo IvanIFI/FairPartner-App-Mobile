@@ -1,0 +1,34 @@
+package com.ferrinsa.fairpartner.mobile.ui.features.settlement.settlementdetail
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
+import com.ferrinsa.fairpartner.mobile.domain.repository.SettlementRepository
+import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class SettlementDetailViewModel @Inject constructor(
+    private val repository: SettlementRepository
+) : ViewModel() {
+
+    var uiState by mutableStateOf<UiState<Settlement>>(UiState.Idle)
+        private set
+
+    fun loadSettlement(settlementId: Long) {
+        viewModelScope.launch {
+            uiState = UiState.Loading
+            try {
+                val settlement = repository.getSettlementById(settlementId)
+                uiState = UiState.Success(settlement)
+            } catch (e: Exception) {
+                uiState = UiState.Error("Error cargando liquidación")
+            }
+        }
+    }
+}
