@@ -18,7 +18,8 @@ import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 fun ExpenseGroupDetailScreenContent(
     group: ExpenseGroup,
     onEditClick: () -> Unit,
-    onAddUserClick: () -> Unit
+    onAddUserClick: () -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -61,6 +62,15 @@ fun ExpenseGroupDetailScreenContent(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("👥 Añadir participante")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Button(
+            onClick = onDeleteClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("🗑️ Eliminar grupo")
         }
     }
 }

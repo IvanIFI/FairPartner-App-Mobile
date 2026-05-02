@@ -37,7 +37,8 @@ fun ExpenseGroupDetailScreen(
             ExpenseGroupDetailScreenContent(
                 group = uiState.data,
                 onEditClick = { /* TODO */ },
-                onAddUserClick = { /* TODO */ }
+                onAddUserClick = { /* TODO */ },
+                onDeleteClick = { /* TODO */ }
             )
         }
 
@@ -61,7 +62,8 @@ fun ExpenseGroupDetailScreenContentPreview() {
                 )
             ),
             onEditClick = {},
-            onAddUserClick = {}
+            onAddUserClick = {},
+            onDeleteClick = {}
         )
     }
 }
