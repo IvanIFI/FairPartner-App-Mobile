@@ -1,0 +1,114 @@
+package com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.ferrinsa.fairpartner.mobile.domain.model.Balance
+import com.ferrinsa.fairpartner.mobile.domain.model.Expense
+import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
+import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
+import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
+import com.ferrinsa.fairpartner.mobile.domain.model.User
+import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
+
+@Composable
+fun ExpenseScreen(
+    groupId: Long,
+    groupName: String,
+    onSettleClick: () -> Unit,
+    viewModel: ExpenseViewModel = hiltViewModel()
+) {
+    ExpenseScreenContent(
+        uiState = viewModel.uiState,
+        groupName = groupName,
+        currentUserId = viewModel.currentUserId,
+        onLoad = { viewModel.loadExpenses(groupId) },
+        onSettleClick = onSettleClick
+    )
+}
+
+@Preview(showBackground = true, apiLevel = 33)
+@Composable
+fun ExpenseScreenPreview() {
+    FairPartnerTheme {
+        ExpenseScreenContent(
+            uiState = UiState.Success(
+                ExpensesAndBalance(
+                    expenses = listOf(
+                        Expense(
+                            id = 1,
+                            name = "Gasolina",
+                            description = "Viaje fin de semana",
+                            icon = null,
+                            createdDate = "2026-03-27",
+                            amount = 50.0
+                        ),
+                        Expense(
+                            id = 2,
+                            name = "Supermercado",
+                            description = "Compra semanal",
+                            icon = null,
+                            createdDate = "2026-03-26",
+                            amount = 60.0
+                        ),
+                        Expense(
+                            id = 3,
+                            name = "Cena",
+                            description = "Restaurante",
+                            icon = null,
+                            createdDate = "2026-03-25",
+                            amount = 42.5
+                        )
+                    ),
+                    settlements = listOf(
+                        Settlement(
+                            id = 1,
+                            expenseGroupId = 3,
+                            fromUser = GroupUser(
+                                id = 1,
+                                name = "Ivan"
+                            ),
+                            toUser = GroupUser(
+                                id = 2,
+                                name = "Eva"
+                            ),
+                            amount = 20.0,
+                            createdDate = "2026-03-28"
+                        ),
+                        Settlement(
+                            id = 2,
+                            expenseGroupId = 3,
+                            fromUser = GroupUser(
+                                id = 2,
+                                name = "Eva"
+                            ),
+                            toUser = GroupUser(
+                                id = 1,
+                                name = "Ivan"
+                            ),
+                            amount = 15.0,
+                            createdDate = "2026-03-26"
+                        )
+                    ),
+                    balances = listOf(
+                        Balance(
+                            user = User(
+                                id = 1,
+                                name = "Ivan",
+                                email = "ivan@example.com",
+                                roles = emptyList(),
+                                token = ""
+                            ),
+                            balance = -10.0
+                        )
+                    )
+                )
+            ),
+            groupName = "GASTOS CASA",
+            currentUserId = 1L,
+            onLoad = {},
+            onSettleClick = {}
+        )
+    }
+}

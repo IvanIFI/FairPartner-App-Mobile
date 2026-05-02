@@ -11,7 +11,7 @@ import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.common.FabConfig
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
-import com.ferrinsa.fairpartner.mobile.ui.features.expense.expenseslist.ExpenseScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.ExpenseGroupScreen
 

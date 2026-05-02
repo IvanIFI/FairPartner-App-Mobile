@@ -2,6 +2,7 @@ package com.ferrinsa.fairpartner.mobile.domain.model
 
 data class ExpensesAndBalance(
     val expenses: List<Expense>,
+    val settlements: List<Settlement> = emptyList(),
     val balances: List<Balance>
 )
 
@@ -21,4 +22,10 @@ fun ExpensesAndBalance.getUserBalanceText(userId: Long): String {
 fun ExpensesAndBalance.shouldShowSettle(userId: Long): Boolean {
     val balance = getUserBalance(userId)
     return balance < 0
+}
+
+fun ExpensesAndBalance.getMovements(): List<GroupMovement> {
+    return (expenses.map { GroupMovement.ExpenseMovement(it) } +
+            settlements.map { GroupMovement.SettlementMovement(it) }
+            ).sortedByDescending { it.createdDate }
 }

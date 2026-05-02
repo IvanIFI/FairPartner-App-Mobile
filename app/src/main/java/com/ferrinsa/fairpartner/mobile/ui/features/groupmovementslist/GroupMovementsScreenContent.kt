@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.expense.expenseslist
+package com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,12 +30,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
+import com.ferrinsa.fairpartner.mobile.domain.model.GroupMovement
+import com.ferrinsa.fairpartner.mobile.domain.model.getMovements
 import com.ferrinsa.fairpartner.mobile.domain.model.getUserBalanceText
 import com.ferrinsa.fairpartner.mobile.domain.model.shouldShowSettle
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
 import com.ferrinsa.fairpartner.mobile.ui.components.ExpenseCard
 import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.components.SettlementCard
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -166,8 +169,16 @@ fun ExpenseContent(
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(data.expenses) { expense ->
-                    ExpenseCard(expense)
+                items(data.getMovements()) { movement ->
+                    when (movement) {
+                        is GroupMovement.ExpenseMovement -> {
+                            ExpenseCard(movement.expense)
+                        }
+
+                        is GroupMovement.SettlementMovement -> {
+                            SettlementCard(movement.settlement)
+                        }
+                    }
                 }
             }
         }

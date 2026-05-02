@@ -8,18 +8,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.Expense
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Receipt
-import androidx.compose.material3.Icon
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
 fun ExpenseCard(
@@ -83,5 +85,22 @@ fun ExpenseCard(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true, apiLevel = 33)
+@Composable
+fun ExpenseCardPreview() {
+    FairPartnerTheme {
+        ExpenseCard(
+            expense = Expense(
+                id = 1,
+                name = "Supermercado",
+                description = "Compra semanal",
+                icon = null,
+                createdDate = "2026-04-24",
+                amount = 45.75
+            )
+        )
     }
 }
