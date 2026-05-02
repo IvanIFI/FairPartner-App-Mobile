@@ -26,11 +26,11 @@ import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 @Composable
 fun ExpenseCard(
     expense: Expense,
-    onClick: (() -> Unit)? = null,  //TODO: Navegar al detalle del gasto
+    onClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
-        onClick = { onClick?.invoke() }, //TODO: Navegar al detalle del gasto
+        onClick = onClick,
         modifier = modifier.fillMaxWidth()
     ) {
         Row(

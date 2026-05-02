@@ -11,12 +11,14 @@ import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.common.FabConfig
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expense.expensedetail.ExpenseDetailScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupdetail.ExpenseGroupDetailScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupslist.ExpenseGroupScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.newexpensegroup.NewExpenseGroupScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.settlement.newsettlement.NewSettlementScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.settlement.settlementdetail.SettlementDetailScreen
 
 @Composable
 fun AppNavigation() {
@@ -131,6 +133,16 @@ fun AppNavigation() {
                         navController.navigate(
                             NavRoutes.DetailGroup.createRoute(groupId)
                         )
+                    },
+                    onExpenseClick = { expenseId ->
+                        navController.navigate(
+                            NavRoutes.DetailExpense.createRoute(expenseId)
+                        )
+                    },
+                    onSettlementClick = { settlementId ->
+                        navController.navigate(
+                            NavRoutes.DetailSettlement.createRoute(settlementId)
+                        )
                     }
                 )
             }
@@ -152,8 +164,21 @@ fun AppNavigation() {
             )
         }
 
-        composable(NavRoutes.DetailExpense.route) {
-            // TODO DetailExpenseScreen
+        composable(
+            route = NavRoutes.DetailExpense.route,
+            arguments = listOf(
+                navArgument("expenseId") { type = NavType.LongType }
+            )
+        ) { backStackEntry ->
+
+            val expenseId = requireNotNull(
+                backStackEntry.arguments?.getLong("expenseId")
+            )
+
+            ExpenseDetailScreen(
+                expenseId = expenseId,
+                onBack = { navController.popBackStack() }
+            )
         }
 
         composable(NavRoutes.UpdateExpense.route) {
@@ -174,6 +199,23 @@ fun AppNavigation() {
             NewSettlementScreen(
                 groupId = groupId,
                 onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = NavRoutes.DetailSettlement.route,
+            arguments = listOf(
+                navArgument("settlementId") { type = NavType.LongType }
+            )
+        ) { backStackEntry ->
+
+            val settlementId = requireNotNull(
+                backStackEntry.arguments?.getLong("settlementId")
+            )
+
+            SettlementDetailScreen(
+                settlementId = settlementId,
+                onBack = { navController.popBackStack() }
             )
         }
     }

@@ -1,6 +1,7 @@
 package com.ferrinsa.fairpartner.mobile.domain.repository
 
 import com.ferrinsa.fairpartner.mobile.domain.model.Expense
+import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
 
 interface ExpenseRepository {
@@ -16,5 +17,7 @@ interface ExpenseRepository {
         payerUserId: Long,
         shares: List<Pair<Long, Double>>
     ): Expense
+
+    suspend fun getExpenseById(expenseId: Long): ExpenseDetail
 
 }

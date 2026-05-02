@@ -48,7 +48,9 @@ fun ExpenseScreenContent(
     currentUserId: Long?,
     onLoad: () -> Unit,
     onSettleClick: () -> Unit,
-    onGroupSettingsClick: () -> Unit
+    onGroupSettingsClick: () -> Unit,
+    onExpenseClick: (Long) -> Unit,
+    onSettlementClick: (Long) -> Unit
 ) {
 
     val isRefreshing = uiState is UiState.Loading
@@ -84,7 +86,9 @@ fun ExpenseScreenContent(
                     groupName = groupName,
                     currentUserId = currentUserId,
                     onSettleClick = onSettleClick,
-                    onGroupSettingsClick = onGroupSettingsClick
+                    onGroupSettingsClick = onGroupSettingsClick,
+                    onExpenseClick = onExpenseClick,
+                    onSettlementClick = onSettlementClick
                 )
             }
 
@@ -99,7 +103,9 @@ fun ExpenseContent(
     groupName: String,
     currentUserId: Long?,
     onSettleClick: () -> Unit,
-    onGroupSettingsClick: () -> Unit
+    onGroupSettingsClick: () -> Unit,
+    onExpenseClick: (Long) -> Unit,
+    onSettlementClick: (Long) -> Unit
 ) {
     val shouldShowSettle = currentUserId?.let { data.shouldShowSettle(it) } ?: false
 
@@ -175,11 +181,19 @@ fun ExpenseContent(
                 items(data.getMovements()) { movement ->
                     when (movement) {
                         is GroupMovement.ExpenseMovement -> {
-                            ExpenseCard(movement.expense)
+                            ExpenseCard(
+                                expense = movement.expense,
+                                onClick = { onExpenseClick(movement.expense.id) }
+                            )
                         }
 
                         is GroupMovement.SettlementMovement -> {
-                            SettlementCard(movement.settlement)
+                            SettlementCard(
+                                settlement = movement.settlement,
+                                onClick = {
+                                    onSettlementClick(movement.settlement.id)
+                                }
+                            )
                         }
                     }
                 }

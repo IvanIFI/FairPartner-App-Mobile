@@ -30,7 +30,11 @@ sealed class NavRoutes(val route: String) {
             return "create_expense/$groupId"
         }
     }
-    data object DetailExpense : NavRoutes("detail_expense")
+
+    data object DetailExpense : NavRoutes("detail_expense/{expenseId}") {
+        fun createRoute(expenseId: Long) = "detail_expense/$expenseId"
+    }
+
     data object UpdateExpense : NavRoutes("update_expense")
 
     data object Invitation : NavRoutes("invitation")
@@ -40,6 +44,10 @@ sealed class NavRoutes(val route: String) {
         fun createRoute(groupId: Long): String {
             return "create_settlement/$groupId"
         }
+    }
+
+    data object DetailSettlement : NavRoutes("detail_settlement/{settlementId}") {
+        fun createRoute(settlementId: Long) = "detail_settlement/$settlementId"
     }
 
 }

@@ -5,6 +5,7 @@ import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.CreateExpenseReq
 import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.ExpenseShareRequestDto
 import com.ferrinsa.fairpartner.mobile.data.remote.mappers.toDomain
 import com.ferrinsa.fairpartner.mobile.domain.model.Expense
+import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
 import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseRepository
 import javax.inject.Inject
@@ -41,6 +42,10 @@ class ExpenseRepositoryImpl @Inject constructor(private val api: ExpenseApi) : E
 
         val createExpenseResponseDto = api.createExpense(createExpenseRequestDto)
         return createExpenseResponseDto.toDomain()
+    }
+
+    override suspend fun getExpenseById(expenseId: Long): ExpenseDetail {
+        return api.getExpenseById(expenseId).toDomain()
     }
 
 }
