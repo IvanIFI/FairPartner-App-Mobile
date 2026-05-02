@@ -15,6 +15,7 @@ import javax.inject.Singleton
 import com.ferrinsa.fairpartner.mobile.BuildConfig
 import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseApi
 import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseGroupApi
+import com.ferrinsa.fairpartner.mobile.data.remote.api.SettlementApi
 import com.ferrinsa.fairpartner.mobile.data.remote.interceptor.AuthInterceptor
 
 @Module
@@ -73,6 +74,12 @@ object NetworkModule {
     @Singleton
     fun provideExpenseApi(retrofit: Retrofit): ExpenseApi {
         return retrofit.create(ExpenseApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSettlementApi(retrofit: Retrofit): SettlementApi {
+        return retrofit.create(SettlementApi::class.java)
     }
 
 
