@@ -6,4 +6,6 @@ interface ExpenseGroupRepository {
 
     suspend fun getMyGroups(): List<ExpenseGroup>
 
+    suspend fun getGroupById(groupId: Long): ExpenseGroup
+
 }

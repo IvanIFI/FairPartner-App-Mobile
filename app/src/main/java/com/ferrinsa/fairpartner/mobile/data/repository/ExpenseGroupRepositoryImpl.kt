@@ -13,4 +13,8 @@ class ExpenseGroupRepositoryImpl @Inject constructor(private val api: ExpenseGro
         return api.getMyGroups().map { it.toDomain() }
     }
 
+    override suspend fun getGroupById(groupId: Long): ExpenseGroup {
+        return api.getGroupById(groupId).toDomain()
+    }
+
 }
