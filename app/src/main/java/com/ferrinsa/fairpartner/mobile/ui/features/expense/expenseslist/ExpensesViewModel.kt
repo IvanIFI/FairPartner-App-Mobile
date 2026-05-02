@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.expense
+package com.ferrinsa.fairpartner.mobile.ui.features.expense.expenseslist
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

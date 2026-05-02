@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.expense
+package com.ferrinsa.fairpartner.mobile.ui.features.expense.expenseslist
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

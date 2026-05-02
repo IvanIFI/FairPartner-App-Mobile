@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.features.expense
+package com.ferrinsa.fairpartner.mobile.ui.features.expense.expenseslist
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,13 +34,33 @@ fun ExpenseScreenPreview() {
             uiState = UiState.Success(
                 ExpensesAndBalance(
                     expenses = listOf(
-                        Expense(1, "Gasolina", "Viaje fin de semana", null, "2026-03-27", 50.0),
-                        Expense(2, "Supermercado", "Compra semanal", null, "2026-03-27", 60.0)
+                        Expense(
+                            1,
+                            "Gasolina",
+                            "Viaje fin de semana",
+                            null,
+                            "2026-03-27",
+                            50.0
+                        ),
+                        Expense(
+                            2,
+                            "Supermercado",
+                            "Compra semanal",
+                            null,
+                            "2026-03-27",
+                            60.0
+                        )
                     ),
                     balances = listOf(
                         Balance(
-                            user = User(1, "Ivan", "ivan@example.com", emptyList(), ""),
-                            balance = -10.0 // 👈 clave
+                            user = User(
+                                1,
+                                "Ivan",
+                                "ivan@example.com",
+                                emptyList(),
+                                ""
+                            ),
+                            balance = -10.0
                         )
                     )
                 )
