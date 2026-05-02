@@ -1,0 +1,34 @@
+package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupdetail
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
+import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseGroupRepository
+import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class ExpenseGroupDetailScreenViewModel @Inject constructor(
+    private val repository: ExpenseGroupRepository
+) : ViewModel() {
+
+    var uiState by mutableStateOf<UiState<ExpenseGroup>>(UiState.Idle)
+        private set
+
+    fun loadGroup(groupId: Long) {
+        viewModelScope.launch {
+            uiState = UiState.Loading
+            try {
+                val group = repository.getGroupById(groupId)
+                uiState = UiState.Success(group)
+            } catch (e: Exception) {
+                uiState = UiState.Error("Error cargando grupo")
+            }
+        }
+    }
+}

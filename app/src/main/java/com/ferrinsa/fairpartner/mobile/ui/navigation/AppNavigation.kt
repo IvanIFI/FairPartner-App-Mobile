@@ -13,6 +13,7 @@ import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupdetail.ExpenseGroupDetailScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupslist.ExpenseGroupScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.newexpensegroup.NewExpenseGroupScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.settlement.newsettlement.NewSettlementScreen
@@ -73,8 +74,21 @@ fun AppNavigation() {
             )
         }
 
-        composable(NavRoutes.DetailGroup.route) {
-            // TODO DetailGroupScreen
+        composable(
+            route = NavRoutes.DetailGroup.route,
+            arguments = listOf(
+                navArgument("groupId") { type = NavType.LongType }
+            )
+        ) { backStackEntry ->
+
+            val groupId = requireNotNull(
+                backStackEntry.arguments?.getLong("groupId")
+            )
+
+            ExpenseGroupDetailScreen(
+                groupId = groupId,
+                onBack = { navController.popBackStack() }
+            )
         }
 
         composable(NavRoutes.UpdateGroup.route) {
@@ -109,7 +123,14 @@ fun AppNavigation() {
                     groupId = groupId,
                     groupName = groupName,
                     onSettleClick = {
-                        navController.navigate(NavRoutes.CreateSettlement.createRoute(groupId))
+                        navController.navigate(
+                            NavRoutes.CreateSettlement.createRoute(groupId)
+                        )
+                    },
+                    onGroupSettingsClick = {
+                        navController.navigate(
+                            NavRoutes.DetailGroup.createRoute(groupId)
+                        )
                     }
                 )
             }

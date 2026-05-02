@@ -1,0 +1,66 @@
+package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupdetail
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
+
+@Composable
+fun ExpenseGroupDetailScreenContent(
+    group: ExpenseGroup,
+    onEditClick: () -> Unit,
+    onAddUserClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+
+        Text(
+            text = group.name,
+            style = MaterialTheme.typography.titleLarge
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        group.description?.let { Text(text = it) }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text("Participantes")
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        group.users.forEach {
+            Text("- ${it.name}")
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Button(
+            onClick = onEditClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("✏️ Editar grupo")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Button(
+            onClick = onAddUserClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("👥 Añadir participante")
+        }
+    }
+}

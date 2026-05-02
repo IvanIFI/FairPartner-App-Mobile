@@ -12,7 +12,11 @@ sealed class NavRoutes(val route: String) {
     //EXPENSES GROUP ROUTES
     data object Groups : NavRoutes("groups")
     data object CreateGroup : NavRoutes("create_group")
-    data object DetailGroup : NavRoutes("detail_group")
+
+    data object DetailGroup : NavRoutes("detail_group/{groupId}") {
+        fun createRoute(groupId: Long) = "detail_group/$groupId"
+    }
+
     data object UpdateGroup : NavRoutes("update_group")
 
     //EXPENSES ROUTES

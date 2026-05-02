@@ -17,6 +17,7 @@ fun ExpenseScreen(
     groupId: Long,
     groupName: String,
     onSettleClick: () -> Unit,
+    onGroupSettingsClick: () -> Unit,
     viewModel: ExpenseViewModel = hiltViewModel()
 ) {
     ExpenseScreenContent(
@@ -24,7 +25,8 @@ fun ExpenseScreen(
         groupName = groupName,
         currentUserId = viewModel.currentUserId,
         onLoad = { viewModel.loadExpenses(groupId) },
-        onSettleClick = onSettleClick
+        onSettleClick = onSettleClick,
+        onGroupSettingsClick = onGroupSettingsClick
     )
 }
 
@@ -108,7 +110,8 @@ fun ExpenseScreenPreview() {
             groupName = "GASTOS CASA",
             currentUserId = 1L,
             onLoad = {},
-            onSettleClick = {}
+            onSettleClick = {},
+            onGroupSettingsClick = {}
         )
     }
 }

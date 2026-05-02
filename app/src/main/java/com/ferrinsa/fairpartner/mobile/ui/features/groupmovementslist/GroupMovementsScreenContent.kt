@@ -47,7 +47,8 @@ fun ExpenseScreenContent(
     groupName: String,
     currentUserId: Long?,
     onLoad: () -> Unit,
-    onSettleClick: () -> Unit
+    onSettleClick: () -> Unit,
+    onGroupSettingsClick: () -> Unit
 ) {
 
     val isRefreshing = uiState is UiState.Loading
@@ -82,7 +83,8 @@ fun ExpenseScreenContent(
                     data = uiState.data,
                     groupName = groupName,
                     currentUserId = currentUserId,
-                    onSettleClick = onSettleClick
+                    onSettleClick = onSettleClick,
+                    onGroupSettingsClick = onGroupSettingsClick
                 )
             }
 
@@ -96,7 +98,8 @@ fun ExpenseContent(
     data: ExpensesAndBalance,
     groupName: String,
     currentUserId: Long?,
-    onSettleClick: () -> Unit
+    onSettleClick: () -> Unit,
+    onGroupSettingsClick: () -> Unit
 ) {
     val shouldShowSettle = currentUserId?.let { data.shouldShowSettle(it) } ?: false
 
@@ -118,7 +121,7 @@ fun ExpenseContent(
 
             Row {
 
-                IconButton(onClick = { /* TODO: Navegar a modificar grupo */ }) {
+                IconButton(onClick = {onGroupSettingsClick()}) {
                     Icon(
                         imageVector = Icons.Default.Settings,
                         contentDescription = UIConstants.UPDATE_GROUP_BUTTON

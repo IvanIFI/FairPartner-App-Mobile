@@ -1,0 +1,67 @@
+package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupdetail
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.tooling.preview.Preview
+import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
+import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
+import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
+
+@Composable
+fun ExpenseGroupDetailScreen(
+    groupId: Long,
+    viewModel: ExpenseGroupDetailScreenViewModel = hiltViewModel(),
+    onBack: () -> Unit
+) {
+    val uiState = viewModel.uiState
+
+    LaunchedEffect(groupId) {
+        viewModel.loadGroup(groupId)
+    }
+
+    when (uiState) {
+        is UiState.Loading -> LoadingOverlay()
+
+        is UiState.Error -> {
+            ErrorContent(
+                message = uiState.message,
+                onRetry = { viewModel.loadGroup(groupId) }
+            )
+        }
+
+        is UiState.Success -> {
+            ExpenseGroupDetailScreenContent(
+                group = uiState.data,
+                onEditClick = { /* TODO */ },
+                onAddUserClick = { /* TODO */ }
+            )
+        }
+
+        else -> {}
+    }
+}
+
+@Preview(showBackground = true, apiLevel = 33)
+@Composable
+fun ExpenseGroupDetailScreenContentPreview() {
+    FairPartnerTheme {
+        ExpenseGroupDetailScreenContent(
+            group = ExpenseGroup(
+                id = 1,
+                name = "Grupo casa",
+                description = "Gastos compartidos",
+                icon = "icon",
+                users = listOf(
+                    GroupUser(1, "Ivan"),
+                    GroupUser(2, "Eva")
+                )
+            ),
+            onEditClick = {},
+            onAddUserClick = {}
+        )
+    }
+}
