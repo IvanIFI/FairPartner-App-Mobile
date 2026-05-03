@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.components
+package com.ferrinsa.fairpartner.mobile.ui.components.inputs
 
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text

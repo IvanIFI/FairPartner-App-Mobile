@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.components
+package com.ferrinsa.fairpartner.mobile.ui.components.cards
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

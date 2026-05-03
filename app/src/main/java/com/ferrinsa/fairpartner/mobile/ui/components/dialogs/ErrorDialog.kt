@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.components
+package com.ferrinsa.fairpartner.mobile.ui.components.dialogs
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text

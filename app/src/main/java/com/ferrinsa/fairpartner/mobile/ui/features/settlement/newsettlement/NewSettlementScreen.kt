@@ -7,8 +7,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.ErrorDialog
-import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.components.dialogs.ErrorDialog
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable

@@ -4,13 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.tooling.preview.Preview
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
-import com.ferrinsa.fairpartner.mobile.ui.components.ConfirmDeleteDialog
-import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.components.dialogs.ConfirmDeleteDialog
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable

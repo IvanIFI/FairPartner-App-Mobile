@@ -35,10 +35,10 @@ import com.ferrinsa.fairpartner.mobile.domain.model.getMovements
 import com.ferrinsa.fairpartner.mobile.domain.model.getUserBalanceText
 import com.ferrinsa.fairpartner.mobile.domain.model.shouldShowSettle
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
-import com.ferrinsa.fairpartner.mobile.ui.components.ExpenseCard
-import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
-import com.ferrinsa.fairpartner.mobile.ui.components.SettlementCard
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
+import com.ferrinsa.fairpartner.mobile.ui.components.cards.ExpenseCard
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.components.cards.SettlementCard
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable

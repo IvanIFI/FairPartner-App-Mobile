@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
-import com.ferrinsa.fairpartner.mobile.ui.components.SearchBar
+import com.ferrinsa.fairpartner.mobile.ui.components.inputs.SearchBar
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @OptIn(ExperimentalMaterial3Api::class)

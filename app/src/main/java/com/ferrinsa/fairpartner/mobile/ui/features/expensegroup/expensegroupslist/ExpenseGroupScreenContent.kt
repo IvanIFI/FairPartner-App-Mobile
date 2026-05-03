@@ -15,9 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
-import com.ferrinsa.fairpartner.mobile.ui.components.GroupCard
-import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
+import com.ferrinsa.fairpartner.mobile.ui.components.cards.GroupCard
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable

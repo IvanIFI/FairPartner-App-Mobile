@@ -1,11 +1,10 @@
-package com.ferrinsa.fairpartner.mobile.ui.components
+package com.ferrinsa.fairpartner.mobile.ui.components.cards
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment

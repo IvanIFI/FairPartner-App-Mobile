@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.components
+package com.ferrinsa.fairpartner.mobile.ui.components.feedback
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize

@@ -1,4 +1,4 @@
-package com.ferrinsa.fairpartner.mobile.ui.components.inputs
+package com.ferrinsa.fairpartner.mobile.ui.components.feedback
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

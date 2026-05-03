@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.R
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.EmailInput
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.PasswordInput
 
