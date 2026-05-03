@@ -31,7 +31,8 @@ fun LoginScreenContent(
     uiState: UiState<*>,
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
-    onLogin: () -> Unit
+    onLogin: () -> Unit,
+    onNavigateToRegister: () -> Unit
 ) {
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -81,6 +82,16 @@ fun LoginScreenContent(
                 enabled = uiState !is UiState.Loading) {
                 Text(UIConstants.LOGIN_BUTTON_TEXT)
             }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = { /* TODO: navegar a register */ },
+                enabled = uiState !is UiState.Loading
+            ) {
+                Text(UIConstants.REGISTER_BUTTON_TEXT)
+            }
+
         }
 
         if (uiState is UiState.Loading) {

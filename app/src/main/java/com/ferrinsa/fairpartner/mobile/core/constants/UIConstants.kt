@@ -1,5 +1,8 @@
 package com.ferrinsa.fairpartner.mobile.core.constants
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
+
 object UIConstants {
 
     // GENERAL
@@ -21,6 +24,7 @@ object UIConstants {
 
     // BUTTONS
     const val LOGIN_BUTTON_TEXT = "Login"
+    const val REGISTER_BUTTON_TEXT = "Registrarse"
     const val NEW_GROUP_CREATE_BUTTON = "Crear grupo"
     const val NEW_SETTLEMENT_BUTTON = "Liquidar"
     const val NEW_SETTLEMENT_CREATE_BUTTON = "Crear liquidación"
@@ -65,6 +69,7 @@ object UIConstants {
     const val EXPENSE_DETAIL_EDIT_BUTTON = "Editar gasto"
     const val EXPENSE_DETAIL_DELETE_BUTTON = "Eliminar gasto"
 
+
     // DIALOGS
     const val ERROR_TITLE_DIALOG = "Ha ocurrido un error"
     const val CONFIRM_BUTTON_DIALOG = "Ok"
@@ -84,5 +89,13 @@ object UIConstants {
     const val SELECT_PAY_TYPE_TITLE = "Tipo de reparto"
     const val EQUAL_TYPE_PAY = "A partes iguales"
     const val MANUAL_TYPE_PAY = "Manual"
+
+
+    // EMPTY STATE
+    val EMPTY_STATE_ICON = Icons.Default.Info
+    const val EMPTY_GROUPS_TITLE = "Todavía no tienes grupos"
+    const val EMPTY_GROUPS_MESSAGE = "Crea tu primer grupo para empezar a compartir gastos"
+    const val EMPTY_MOVEMENTS_TITLE = "Todavía no hay movimientos"
+    const val EMPTY_MOVEMENTS_MESSAGE = "Añade un gasto para empezar"
 
 }

@@ -39,6 +39,9 @@ fun AppNavigation() {
                     navController.navigate(NavRoutes.Groups.route) {
                         popUpTo(NavRoutes.Login.route) { inclusive = true }
                     }
+                },
+                onNavigateToRegister = {
+                    navController.navigate(NavRoutes.Register.route)
                 }
             )
         }

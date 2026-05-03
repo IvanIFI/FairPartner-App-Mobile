@@ -18,7 +18,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
-class ExpenseViewModel @Inject constructor(
+class GroupMovementsScreenViewModel @Inject constructor(
     private val repository: ExpenseRepository,
     private val settlementRepository: SettlementRepository,
     private val tokenManager: TokenManager

@@ -20,9 +20,9 @@ fun GroupMovementsScreen(
     onGroupSettingsClick: () -> Unit,
     onExpenseClick: (Long) -> Unit,
     onSettlementClick: (Long) -> Unit,
-    viewModel: ExpenseViewModel = hiltViewModel()
+    viewModel: GroupMovementsScreenViewModel = hiltViewModel()
 ) {
-    ExpenseScreenContent(
+    GroupMovementsScreenContent(
         uiState = viewModel.uiState,
         groupName = groupName,
         currentUserId = viewModel.currentUserId,
@@ -38,7 +38,7 @@ fun GroupMovementsScreen(
 @Composable
 fun ExpenseScreenPreview() {
     FairPartnerTheme {
-        ExpenseScreenContent(
+        GroupMovementsScreenContent(
             uiState = UiState.Success(
                 ExpensesAndBalance(
                     expenses = listOf(

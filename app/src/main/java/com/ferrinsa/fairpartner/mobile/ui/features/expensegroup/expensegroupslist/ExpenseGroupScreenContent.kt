@@ -13,10 +13,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
+import com.ferrinsa.fairpartner.mobile.ui.components.cards.EmptyStateContentCard
 import com.ferrinsa.fairpartner.mobile.ui.components.cards.GroupCard
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
 import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 
 @OptIn(ExperimentalMaterialApi::class)
@@ -71,17 +73,24 @@ fun GroupList(
     groups: List<ExpenseGroup>,
     onGroupClick: (ExpenseGroup) -> Unit
 ) {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        items(groups) { group ->
-            GroupCard(
-                group = group,
-                onClick = { onGroupClick(group) }
-            )
+    if (groups.isEmpty()) {
+        EmptyStateContentCard(
+            title = UIConstants.EMPTY_GROUPS_TITLE,
+            message = UIConstants.EMPTY_GROUPS_MESSAGE
+        )
+    } else {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(groups) { group ->
+                GroupCard(
+                    group = group,
+                    onClick = { onGroupClick(group) }
+                )
+            }
         }
     }
 }

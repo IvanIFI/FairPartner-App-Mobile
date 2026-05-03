@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
@@ -35,14 +36,15 @@ import com.ferrinsa.fairpartner.mobile.domain.model.getMovements
 import com.ferrinsa.fairpartner.mobile.domain.model.getUserBalanceText
 import com.ferrinsa.fairpartner.mobile.domain.model.shouldShowSettle
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
-import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
+import com.ferrinsa.fairpartner.mobile.ui.components.cards.EmptyStateContentCard
 import com.ferrinsa.fairpartner.mobile.ui.components.cards.ExpenseCard
-import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.components.cards.SettlementCard
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
+import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun ExpenseScreenContent(
+fun GroupMovementsScreenContent(
     uiState: UiState<ExpensesAndBalance>,
     groupName: String,
     currentUserId: Long?,
@@ -52,7 +54,6 @@ fun ExpenseScreenContent(
     onExpenseClick: (Long) -> Unit,
     onSettlementClick: (Long) -> Unit
 ) {
-
     val isRefreshing = uiState is UiState.Loading
 
     val pullRefreshState = rememberPullRefreshState(
@@ -69,7 +70,6 @@ fun ExpenseScreenContent(
             .fillMaxSize()
             .pullRefresh(pullRefreshState)
     ) {
-
         when (uiState) {
             is UiState.Loading -> LoadingOverlay()
 
@@ -108,13 +108,13 @@ fun ExpenseContent(
     onSettlementClick: (Long) -> Unit
 ) {
     val shouldShowSettle = currentUserId?.let { data.shouldShowSettle(it) } ?: false
+    val movements = data.getMovements()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
-
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -126,8 +126,7 @@ fun ExpenseContent(
             )
 
             Row {
-
-                IconButton(onClick = {onGroupSettingsClick()}) {
+                IconButton(onClick = { onGroupSettingsClick() }) {
                     Icon(
                         imageVector = Icons.Default.Settings,
                         contentDescription = UIConstants.UPDATE_GROUP_BUTTON
@@ -150,7 +149,6 @@ fun ExpenseContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             Card {
                 Text(
                     text = currentUserId?.let {
@@ -175,25 +173,32 @@ fun ExpenseContent(
                 .weight(1f)
                 .fillMaxWidth()
         ) {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(data.getMovements()) { movement ->
-                    when (movement) {
-                        is GroupMovement.ExpenseMovement -> {
-                            ExpenseCard(
-                                expense = movement.expense,
-                                onClick = { onExpenseClick(movement.expense.id) }
-                            )
-                        }
+            if (movements.isEmpty()) {
+                EmptyStateContentCard(
+                    title = UIConstants.EMPTY_MOVEMENTS_TITLE,
+                    message = UIConstants.EMPTY_MOVEMENTS_MESSAGE
+                )
+            } else {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(movements) { movement ->
+                        when (movement) {
+                            is GroupMovement.ExpenseMovement -> {
+                                ExpenseCard(
+                                    expense = movement.expense,
+                                    onClick = { onExpenseClick(movement.expense.id) }
+                                )
+                            }
 
-                        is GroupMovement.SettlementMovement -> {
-                            SettlementCard(
-                                settlement = movement.settlement,
-                                onClick = {
-                                    onSettlementClick(movement.settlement.id)
-                                }
-                            )
+                            is GroupMovement.SettlementMovement -> {
+                                SettlementCard(
+                                    settlement = movement.settlement,
+                                    onClick = {
+                                        onSettlementClick(movement.settlement.id)
+                                    }
+                                )
+                            }
                         }
                     }
                 }

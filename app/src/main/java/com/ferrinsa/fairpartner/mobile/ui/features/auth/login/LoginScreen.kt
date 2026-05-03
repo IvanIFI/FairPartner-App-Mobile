@@ -10,7 +10,8 @@ import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 @Composable
 fun LoginScreen(
     viewModel: LoginViewModel = hiltViewModel(),
-    onLoginSuccess: () -> Unit
+    onLoginSuccess: () -> Unit,
+    onNavigateToRegister: () -> Unit
 ) {
     val uiState = viewModel.uiState
 
@@ -20,7 +21,8 @@ fun LoginScreen(
         uiState = viewModel.uiState,
         onEmailChange = viewModel::onEmailChange,
         onPasswordChange = viewModel::onPasswordChange,
-        onLogin = { viewModel.login() }
+        onLogin = { viewModel.login() },
+        onNavigateToRegister = onNavigateToRegister
     )
 
     if (uiState is UiState.Success) {
@@ -44,7 +46,8 @@ fun LoginScreenPreview() {
             uiState = UiState.Error("Error de ejemplo"),
             onEmailChange = {},
             onPasswordChange = {},
-            onLogin = {}
+            onLogin = {},
+            onNavigateToRegister = {}
         )
     }
 }
