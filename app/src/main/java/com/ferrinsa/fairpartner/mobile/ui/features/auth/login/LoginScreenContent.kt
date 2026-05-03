@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.R
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.EmailInput
@@ -45,7 +46,7 @@ fun LoginScreenContent(
 
             Image(
                 painter = painterResource(id = R.drawable.img_fairpartner_logo),
-                contentDescription = "Logo",
+                contentDescription = UIConstants.APP_LOGO_DESCRIPTION,
                 modifier = Modifier.size(150.dp)
             )
 
@@ -78,7 +79,7 @@ fun LoginScreenContent(
             Button(
                 onClick = onLogin,
                 enabled = uiState !is UiState.Loading) {
-                Text("Login")
+                Text(UIConstants.LOGIN_BUTTON_TEXT)
             }
         }
 

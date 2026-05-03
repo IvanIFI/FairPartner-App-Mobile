@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
 
@@ -36,7 +37,7 @@ fun NewSettlementScreenContent(
         modifier = Modifier.fillMaxSize()
     ) {
         CustomGeneralTopBar(
-            title = "Nueva liquidación",
+            title = UIConstants.GENERAL_TOP_BAR_TITLE_NEW_SETTLEMENT,
             onBackClick = onBackClick,
             onActionClick = onSubmit,
             showCreateButton = false
@@ -50,7 +51,7 @@ fun NewSettlementScreenContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text("Pagar a", style = MaterialTheme.typography.titleMedium)
+            Text(UIConstants.NEW_SETTLEMENT_PAY_TO_LABEL, style = MaterialTheme.typography.titleMedium)
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -74,7 +75,7 @@ fun NewSettlementScreenContent(
                 value = amount,
                 onValueChange = onAmountChange,
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Cantidad") }
+                label = { Text(UIConstants.NEW_SETTLEMENT_AMOUNT_LABEL) }
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -94,7 +95,7 @@ fun NewSettlementScreenContent(
                 onClick = onSubmit,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Crear liquidación")
+                Text(UIConstants.NEW_SETTLEMENT_CREATE_BUTTON)
             }
         }
     }

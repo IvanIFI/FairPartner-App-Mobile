@@ -11,6 +11,9 @@ import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
+import timber.log.Timber
 
 @HiltViewModel
 class ExpenseDetailScreenViewModel @Inject constructor(
@@ -33,7 +36,8 @@ class ExpenseDetailScreenViewModel @Inject constructor(
                 val expense = repository.getExpenseById(expenseId)
                 uiState = UiState.Success(expense)
             } catch (e: Exception) {
-                uiState = UiState.Error("Error cargando gasto")
+                uiState = UiState.Error(StateConstants.EXPENSE_DETAIL_LOAD_ERROR)
+                Timber.e(e, LogConstants.ERROR_LOADING_EXPENSE_DETAIL)
             }
         }
     }
@@ -46,6 +50,7 @@ class ExpenseDetailScreenViewModel @Inject constructor(
             } catch (e: Exception) {
                 // TODO: Debuggear para comprobar el error al elminar aunque si elimina
                 //uiState = UiState.Error("Error eliminando gasto")
+                Timber.e(e, LogConstants.ERROR_DELETING_EXPENSE)
             }
         }
     }

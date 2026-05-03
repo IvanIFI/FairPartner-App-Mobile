@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseShareDetail
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
@@ -27,8 +28,8 @@ fun ExpenseDetailScreen(
 
     if (showDialog) {
         ConfirmDeleteDialog(
-            title = "Eliminar gasto",
-            message = "¿Seguro que quieres eliminar este gasto?",
+            title = UIConstants.DELETE_EXPENSE_DIALOG_TITLE,
+            message = UIConstants.DELETE_EXPENSE_DIALOG_MESSAGE,
             onConfirm = {
                 viewModel.onDeleteDismiss()
                 viewModel.deleteExpense(expenseId)

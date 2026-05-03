@@ -48,7 +48,7 @@ fun ExpenseGroupDetailScreenContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text("Participantes")
+        Text(UIConstants.GROUP_DETAIL_PARTICIPANTS_TITLE)
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -62,7 +62,7 @@ fun ExpenseGroupDetailScreenContent(
             onClick = onEditClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("✏️ Editar grupo")
+            Text(UIConstants.GROUP_DETAIL_EDIT_BUTTON)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -71,7 +71,7 @@ fun ExpenseGroupDetailScreenContent(
             onClick = onAddUserClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("👥 Añadir participante")
+            Text(UIConstants.GROUP_DETAIL_ADD_USER_BUTTON)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -80,7 +80,7 @@ fun ExpenseGroupDetailScreenContent(
             onClick = onDeleteClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("🗑️ Eliminar grupo")
+            Text(UIConstants.GROUP_DETAIL_DELETE_BUTTON)
         }
     }
 }

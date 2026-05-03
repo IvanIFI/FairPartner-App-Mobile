@@ -5,7 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.ValidationConstants
 import com.ferrinsa.fairpartner.mobile.data.local.session.TokenManager
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseGroupRepository
@@ -13,6 +15,7 @@ import com.ferrinsa.fairpartner.mobile.domain.repository.SettlementRepository
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -75,6 +78,7 @@ class NewSettlementScreenViewModel @Inject constructor(
 
             } catch (e: Exception) {
                 uiState = UiState.Error(StateConstants.GROUP_ERROR)
+                Timber.e(e, LogConstants.ERROR_LOADING_SETTLEMENT_GROUP)
             }
         }
     }
@@ -84,17 +88,17 @@ class NewSettlementScreenViewModel @Inject constructor(
 
         when {
             selectedUserId == null -> {
-                formError = "Selecciona el usuario al que vas a pagar"
+                formError = ValidationConstants.SETTLEMENT_USER_REQUIRED
                 return
             }
 
             amount.isBlank() -> {
-                formError = "Introduce una cantidad"
+                formError = ValidationConstants.SETTLEMENT_AMOUNT_REQUIRED
                 return
             }
 
             amountValue == null || amountValue <= 0 -> {
-                formError = "Introduce una cantidad válida"
+                formError = ValidationConstants.SETTLEMENT_INVALID_AMOUNT
                 return
             }
         }
@@ -114,7 +118,8 @@ class NewSettlementScreenViewModel @Inject constructor(
                 uiState = UiState.Success(Unit)
 
             } catch (e: Exception) {
-                uiState = UiState.Error("No se pudo crear la liquidación")
+                uiState = UiState.Error(StateConstants.SETTLEMENT_CREATE_ERROR)
+                Timber.e(e, LogConstants.ERROR_CREATING_SETTLEMENT)
             }
         }
     }

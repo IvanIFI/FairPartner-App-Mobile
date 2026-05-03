@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
 import com.ferrinsa.fairpartner.mobile.data.local.session.TokenManager
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
@@ -36,16 +37,12 @@ class ExpenseViewModel @Inject constructor(
 
                 val expensesResult = repository.getExpensesByGroup(groupId)
                 val settlements = settlementRepository.getSettlementsByGroup(groupId)
-
                 val result = expensesResult.copy(settlements = settlements)
 
                 uiState = UiState.Success(result)
-
-                Timber.d("EXPENSES: ${result.expenses.size}, SETTLEMENTS: ${result.settlements.size}")
-
             } catch (e: Exception) {
                 uiState = UiState.Error(StateConstants.GENERIC_ERROR)
-                Timber.e(e, "Error loading expenses and settlements")
+                Timber.e(e, LogConstants.ERROR_LOADING_EXPENSES)
             }
         }
     }

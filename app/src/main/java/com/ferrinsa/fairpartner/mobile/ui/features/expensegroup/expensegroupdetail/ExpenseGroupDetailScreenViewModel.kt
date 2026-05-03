@@ -5,11 +5,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseGroupRepository
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -33,7 +36,8 @@ class ExpenseGroupDetailScreenViewModel @Inject constructor(
                 val group = repository.getGroupById(groupId)
                 uiState = UiState.Success(group)
             } catch (e: Exception) {
-                uiState = UiState.Error("Error cargando grupo")
+                uiState = UiState.Error(StateConstants.GROUP_DETAIL_LOAD_ERROR)
+                Timber.e(e, LogConstants.ERROR_LOADING_GROUP_DETAIL)
             }
         }
     }
@@ -46,6 +50,7 @@ class ExpenseGroupDetailScreenViewModel @Inject constructor(
             } catch (e: Exception) {
                 // TODO: Debuggear para comprobar el error al elminar aunque si elimina
                 //uiState = UiState.Error("Error eliminando grupo")
+                Timber.e(e, LogConstants.ERROR_DELETING_GROUP)
             }
         }
     }

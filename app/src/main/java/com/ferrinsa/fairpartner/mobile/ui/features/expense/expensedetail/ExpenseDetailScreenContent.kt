@@ -48,11 +48,11 @@ fun ExpenseDetailScreenContent(
 
         Spacer(Modifier.height(8.dp))
 
-        Text(text = "Total: ${expense.amount}€")
+        Text("${UIConstants.EXPENSE_DETAIL_TOTAL_PREFIX} ${expense.amount}€")
 
         Spacer(Modifier.height(16.dp))
 
-        Text("Reparto")
+        Text(UIConstants.EXPENSE_DETAIL_SPLIT_TITLE)
 
         Spacer(Modifier.height(8.dp))
 
@@ -66,7 +66,7 @@ fun ExpenseDetailScreenContent(
             onClick = onEditClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("✏️ Editar gasto")
+            Text(UIConstants.EXPENSE_DETAIL_EDIT_BUTTON)
         }
 
         Spacer(Modifier.height(8.dp))
@@ -75,7 +75,7 @@ fun ExpenseDetailScreenContent(
             onClick = onDeleteClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("🗑️ Eliminar gasto")
+            Text(UIConstants.EXPENSE_DETAIL_DELETE_BUTTON)
         }
     }
 }

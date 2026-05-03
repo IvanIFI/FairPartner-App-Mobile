@@ -30,4 +30,62 @@ object UIConstants {
     const val MANUAL_TYPE_PAY = "Manual"
     const val CONFIRM_BUTTON_CONFIG_PAYER = "Confirmar"
 
+    const val CARD_TITLE_SETTLEMENT = "Liquidación"
+
+    const val ACTION_TEXT_CREATE_TOP_BAR = "Crear"
+
+    const val GENERAL_TOP_BAR_TITLE_DETAIL_GRUP = "Detalle grupo"
+    const val GENERAL_TOP_BAR_TITLE_DETAIL_EXPENSE = "Detalle gasto"
+    const val GENERAL_TOP_BAR_TITLE_DETAIL_SETTLEMENT = "Detalle liquidación"
+    const val GENERAL_TOP_BAR_TITLE_NEW_SETTLEMENT = "Nueva liquidación"
+
+
+    const val NEW_SETTLEMENT_PAY_TO_LABEL = "Pagar a"
+    const val NEW_SETTLEMENT_CREATE_BUTTON = "Crear liquidación"
+
+
+
+    const val NEW_SETTLEMENT_AMOUNT_LABEL = "Cantidad"
+    const val NEW_GROUP_NAME_LABEL = "Nombre"
+    const val NEW_GROUP_DESCRIPTION_LABEL = "Descripción"
+    const val NEW_EXPENSE_TITLE_LABEL = "Título gasto"
+    const val NEW_EXPENSE_DESCRIPTION_LABEL = "Descripción gasto"
+    const val NEW_EXPENSE_AMOUNT_LABEL = "Cantidad"
+
+
+    const val DELETE_SETTLEMENT_DIALOG_TITLE = "Eliminar liquidación"
+    const val DELETE_SETTLEMENT_DIALOG_MESSAGE = "¿Seguro que quieres eliminar esta liquidación?"
+
+    const val SETTLEMENT_DETAIL_TITLE = "Liquidación"
+    const val SETTLEMENT_DETAIL_EDIT_BUTTON = "Editar liquidación"
+    const val SETTLEMENT_DETAIL_DELETE_BUTTON = "Eliminar liquidación"
+
+    const val GENERAL_TOP_BAR_TITLE_NEW_GROUP = "Nuevo grupo"
+
+    const val NEW_GROUP_CREATE_BUTTON = "Crear grupo"
+
+
+
+
+    const val DELETE_GROUP_DIALOG_TITLE = "Eliminar grupo"
+    const val DELETE_GROUP_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este grupo?"
+
+    const val GROUP_DETAIL_PARTICIPANTS_TITLE = "Participantes"
+    const val GROUP_DETAIL_EDIT_BUTTON = "Editar grupo"
+    const val GROUP_DETAIL_ADD_USER_BUTTON = "Añadir participante"
+    const val GROUP_DETAIL_DELETE_BUTTON = "Eliminar grupo"
+
+    const val CURRENCY_LABEL_SUFFIX = "(€)"
+
+    const val DELETE_EXPENSE_DIALOG_TITLE = "Eliminar gasto"
+    const val DELETE_EXPENSE_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este gasto?"
+
+    const val EXPENSE_DETAIL_TOTAL_PREFIX = "Total:"
+    const val EXPENSE_DETAIL_SPLIT_TITLE = "Reparto"
+    const val EXPENSE_DETAIL_EDIT_BUTTON = "Editar gasto"
+    const val EXPENSE_DETAIL_DELETE_BUTTON = "Eliminar gasto"
+
+    const val LOGIN_BUTTON_TEXT = "Login"
+    const val APP_LOGO_DESCRIPTION = "Logo"
+
 }

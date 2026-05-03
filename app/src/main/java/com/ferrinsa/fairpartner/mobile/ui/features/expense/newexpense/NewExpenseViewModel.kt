@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.DefaultConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.ErrorConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.ValidationConstants
@@ -18,6 +19,8 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import retrofit2.HttpException
 import javax.inject.Inject
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
+import timber.log.Timber
 
 @HiltViewModel
 class NewExpenseViewModel @Inject constructor(
@@ -111,6 +114,7 @@ class NewExpenseViewModel @Inject constructor(
 
             } catch (e: Exception) {
                 uiState = UiState.Error(StateConstants.GROUP_ERROR)
+                Timber.e(e, LogConstants.ERROR_LOADING_GROUP_FOR_EXPENSE)
             }
         }
     }
@@ -137,6 +141,7 @@ class NewExpenseViewModel @Inject constructor(
         val shares = buildSharesOrFail(totalAmount) ?: return
 
         createExpenseRequest(groupId, totalAmount, shares)
+
     }
 
     private fun validateForm(): String? {
@@ -163,7 +168,7 @@ class NewExpenseViewModel @Inject constructor(
             try {
                 expenseRepository.createExpense(
                     expenseGroupId = groupId,
-                    categoryId = 1,
+                    categoryId = DefaultConstants.DEFAULT_EXPENSE_CATEGORY_ID,
                     name = title,
                     description = description,
                     amount = totalAmount,
@@ -175,6 +180,7 @@ class NewExpenseViewModel @Inject constructor(
                 uiState = UiState.Error(
                     parseApiErrorMessage(e) ?: ErrorConstants.UNEXPECTED_ERROR
                 )
+                Timber.e(e, LogConstants.ERROR_CREATING_EXPENSE)
             }
         }
     }
@@ -255,6 +261,7 @@ class NewExpenseViewModel @Inject constructor(
             } else null
 
         } catch (ex: Exception) {
+            Timber.e(ex, LogConstants.ERROR_PARSING_API_ERROR)
             null
         }
     }

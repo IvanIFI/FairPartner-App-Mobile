@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseGroupRepository
@@ -27,10 +28,10 @@ class ExpenseGroupViewModel @Inject constructor(
             try {
                 val groups = repository.getMyGroups()
                 uiState = UiState.Success(groups)
-                Timber.d("GROUPS LOADED: ${groups.size}")
+                Timber.d(LogConstants.DEBUG_GROUPS_LOADED, groups.size)
             } catch (e: Exception) {
                 uiState = UiState.Error(StateConstants.GENERIC_ERROR)
-                Timber.e(e, "Error loading groups")
+                Timber.e(e, LogConstants.ERROR_LOADING_GROUPS)
             }
         }
     }

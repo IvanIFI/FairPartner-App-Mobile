@@ -56,7 +56,7 @@ fun NewExpenseScreenContent(
                 value = title,
                 onValueChange = onTitleChange,
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Título gasto") }
+                label = { Text(UIConstants.NEW_EXPENSE_TITLE_LABEL) }
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -65,7 +65,7 @@ fun NewExpenseScreenContent(
                 value = description,
                 onValueChange = onDescriptionChange,
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Descripción gasto") }
+                label = { Text(UIConstants.NEW_EXPENSE_DESCRIPTION_LABEL) }
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -74,7 +74,7 @@ fun NewExpenseScreenContent(
                 value = amount,
                 onValueChange = onAmountChange,
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Cantidad") }
+                label = { Text(UIConstants.NEW_EXPENSE_AMOUNT_LABEL) }
             )
 
             Spacer(modifier = Modifier.height(16.dp))

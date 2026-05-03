@@ -39,7 +39,7 @@ fun SettlementDetailScreenContent(
         )
 
         Text(
-            text = "Liquidación",
+            text = UIConstants.SETTLEMENT_DETAIL_TITLE,
             style = MaterialTheme.typography.titleLarge
         )
 
@@ -70,7 +70,7 @@ fun SettlementDetailScreenContent(
             onClick = onEditClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("✏️ Editar liquidación")
+            Text(UIConstants.SETTLEMENT_DETAIL_EDIT_BUTTON)
         }
 
         Spacer(Modifier.height(8.dp))
@@ -79,7 +79,8 @@ fun SettlementDetailScreenContent(
             onClick = onDeleteClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("🗑️ Eliminar liquidación")
+            Text(UIConstants.SETTLEMENT_DETAIL_DELETE_BUTTON)
         }
     }
+
 }

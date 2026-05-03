@@ -5,11 +5,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
 import com.ferrinsa.fairpartner.mobile.domain.repository.SettlementRepository
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -33,7 +36,8 @@ class SettlementDetailViewModel @Inject constructor(
                 val settlement = repository.getSettlementById(settlementId)
                 uiState = UiState.Success(settlement)
             } catch (e: Exception) {
-                uiState = UiState.Error("Error cargando liquidación")
+                uiState = UiState.Error(StateConstants.SETTLEMENT_DETAIL_LOAD_ERROR)
+                Timber.e(e, LogConstants.ERROR_LOADING_SETTLEMENT_DETAIL)
             }
         }
     }
@@ -46,6 +50,7 @@ class SettlementDetailViewModel @Inject constructor(
             } catch (e: Exception) {
                 // TODO: Debuggear para comprobar el error al elminar aunque si elimina
                 //uiState = UiState.Error("Error eliminando liquidación")
+                Timber.e(e, LogConstants.ERROR_DELETING_SETTLEMENT)
             }
         }
     }

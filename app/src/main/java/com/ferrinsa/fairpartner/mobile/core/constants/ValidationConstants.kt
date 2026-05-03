@@ -31,5 +31,10 @@ object ValidationConstants {
 
 
 
+    const val SETTLEMENT_USER_REQUIRED = "Selecciona el usuario al que vas a pagar"
+    const val SETTLEMENT_AMOUNT_REQUIRED = "Introduce una cantidad"
+    const val SETTLEMENT_INVALID_AMOUNT = "Introduce una cantidad válida"
+
+    const val GROUP_NAME_REQUIRED = "El nombre es obligatorio"
 
 }

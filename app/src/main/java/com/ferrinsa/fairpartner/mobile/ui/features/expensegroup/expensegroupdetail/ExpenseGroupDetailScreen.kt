@@ -6,6 +6,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
 import com.ferrinsa.fairpartner.mobile.ui.components.ConfirmDeleteDialog
@@ -28,8 +29,8 @@ fun ExpenseGroupDetailScreen(
 
     if (showDialog) {
         ConfirmDeleteDialog(
-            title = "Eliminar grupo",
-            message = "¿Seguro que quieres eliminar este grupo?",
+            title = UIConstants.DELETE_GROUP_DIALOG_TITLE,
+            message = UIConstants.DELETE_GROUP_DIALOG_MESSAGE,
             onConfirm = {
                 viewModel.onDeleteDismiss()
                 viewModel.deleteGroup(groupId)

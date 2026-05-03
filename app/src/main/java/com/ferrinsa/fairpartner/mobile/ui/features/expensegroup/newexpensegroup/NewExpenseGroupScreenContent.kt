@@ -14,6 +14,7 @@ import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 
 
 @Composable
@@ -29,7 +30,7 @@ fun NewExpenseGroupScreenContent(
     Column(modifier = Modifier.padding(16.dp)) {
 
         CustomGeneralTopBar(
-            title = "Nuevo grupo",
+            title = UIConstants.GENERAL_TOP_BAR_TITLE_NEW_GROUP,
             onBackClick = onBackClick,
             onActionClick = onSubmit,
             showCreateButton = false
@@ -38,7 +39,7 @@ fun NewExpenseGroupScreenContent(
         OutlinedTextField(
             value = name,
             onValueChange = onNameChange,
-            label = { Text("Nombre") }
+            label = { Text(UIConstants.NEW_GROUP_NAME_LABEL) }
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -46,7 +47,7 @@ fun NewExpenseGroupScreenContent(
         OutlinedTextField(
             value = description,
             onValueChange = onDescriptionChange,
-            label = { Text("Descripción") }
+            label = { Text(UIConstants.NEW_GROUP_DESCRIPTION_LABEL) }
         )
 
         if (formError != null) {
@@ -61,7 +62,7 @@ fun NewExpenseGroupScreenContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(onClick = onSubmit) {
-            Text("Crear grupo")
+            Text(UIConstants.NEW_GROUP_CREATE_BUTTON)
         }
     }
 

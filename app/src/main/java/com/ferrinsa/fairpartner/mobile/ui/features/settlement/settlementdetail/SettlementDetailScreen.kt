@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
@@ -27,8 +28,8 @@ fun SettlementDetailScreen(
 
     if (showDialog) {
         ConfirmDeleteDialog(
-            title = "Eliminar liquidación",
-            message = "¿Seguro que quieres eliminar esta liquidación?",
+            title = UIConstants.DELETE_SETTLEMENT_DIALOG_TITLE,
+            message = UIConstants.DELETE_SETTLEMENT_DIALOG_MESSAGE,
             onConfirm = {
                 viewModel.onDeleteDismiss()
                 viewModel.deleteSettlement(settlementId)

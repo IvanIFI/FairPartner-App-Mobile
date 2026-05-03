@@ -94,7 +94,7 @@ fun PayerBottomSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp),
-                    label = { Text("${user.name} (€)") }
+                    label = { Text("${user.name} ${UIConstants.CURRENCY_LABEL_SUFFIX}") }
                 )
             }
         }

@@ -5,11 +5,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ferrinsa.fairpartner.mobile.core.constants.DefaultConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
 import com.ferrinsa.fairpartner.mobile.domain.repository.ExpenseGroupRepository
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.ferrinsa.fairpartner.mobile.core.constants.ValidationConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
+import timber.log.Timber
 
 @HiltViewModel
 class NewExpenseGroupScreenViewModel @Inject constructor(
@@ -39,7 +44,7 @@ class NewExpenseGroupScreenViewModel @Inject constructor(
 
     fun createGroup() {
         if (name.isBlank()) {
-            formError = "El nombre es obligatorio"
+            formError = ValidationConstants.GROUP_NAME_REQUIRED
             return
         }
 
@@ -49,11 +54,13 @@ class NewExpenseGroupScreenViewModel @Inject constructor(
                 repository.createGroup(
                     name = name,
                     description = description,
-                    icon = "icon"
+                    //TODO: Refactorizar para obtener el icono del grupo
+                    icon = DefaultConstants.DEFAULT_GROUP_ICON
                 )
                 uiState = UiState.Success(Unit)
             } catch (e: Exception) {
-                uiState = UiState.Error("Error al crear grupo")
+                uiState = UiState.Error(StateConstants.GROUP_CREATE_ERROR)
+                Timber.e(e, LogConstants.ERROR_CREATING_GROUP)
             }
         }
     }
