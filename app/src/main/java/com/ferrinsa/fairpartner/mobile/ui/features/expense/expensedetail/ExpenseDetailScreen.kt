@@ -53,6 +53,7 @@ fun ExpenseDetailScreen(
         is UiState.Success -> {
             ExpenseDetailScreenContent(
                 expense = uiState.data,
+                onBackClick = onBack,
                 onDeleteClick = { viewModel.onDeleteClick() },
                 onEditClick = { /* TODO */ }
             )
@@ -80,6 +81,7 @@ fun ExpenseDetailScreenContentPreview() {
                     ExpenseShareDetail(2, "eva@example.com", 30.0)
                 )
             ),
+            onBackClick = {},
             onDeleteClick = {},
             onEditClick = {}
         )

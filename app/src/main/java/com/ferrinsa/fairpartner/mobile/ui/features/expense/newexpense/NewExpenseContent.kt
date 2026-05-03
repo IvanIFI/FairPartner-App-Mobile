@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
-import com.ferrinsa.fairpartner.mobile.ui.components.layout.CreateTopBar
+import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
 
 @Composable
 fun NewExpenseScreenContent(
@@ -35,11 +35,12 @@ fun NewExpenseScreenContent(
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
-        CreateTopBar(
+        CustomGeneralTopBar(
             title = UIConstants.CREATE_TOPBAR_TITLE,
             actionText = UIConstants.CREATE_TOPBAR_ACTION_TEXT,
             onBackClick = onBackClick,
-            onActionClick = onSubmit
+            onActionClick = onSubmit,
+            showCreateButton = true
         )
 
         Column(

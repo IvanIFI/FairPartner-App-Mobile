@@ -12,11 +12,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
+import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
 
 @Composable
 fun ExpenseDetailScreenContent(
     expense: ExpenseDetail,
+    onBackClick: () -> Unit,
     onDeleteClick: () -> Unit,
     onEditClick: () -> Unit
 ) {
@@ -26,6 +29,13 @@ fun ExpenseDetailScreenContent(
             .fillMaxSize()
             .padding(16.dp)
     ) {
+
+        CustomGeneralTopBar(
+            title = UIConstants.GENERAL_TOP_BAR_TITLE_DETAIL_EXPENSE,
+            onBackClick = onBackClick,
+            onActionClick = {},
+            showCreateButton = false
+        )
 
         Text(
             text = expense.name,

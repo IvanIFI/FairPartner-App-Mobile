@@ -13,11 +13,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
+import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
 
 @Composable
 fun SettlementDetailScreenContent(
     settlement: Settlement,
+    onBackClick: () -> Unit,
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
@@ -27,6 +30,13 @@ fun SettlementDetailScreenContent(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
+        CustomGeneralTopBar(
+            title = UIConstants.GENERAL_TOP_BAR_TITLE_DETAIL_SETTLEMENT,
+            onBackClick = onBackClick,
+            onActionClick = {},
+            showCreateButton = false
+        )
 
         Text(
             text = "Liquidación",

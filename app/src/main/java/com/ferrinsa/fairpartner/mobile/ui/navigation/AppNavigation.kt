@@ -89,6 +89,9 @@ fun AppNavigation() {
 
             ExpenseGroupDetailScreen(
                 groupId = groupId,
+                onBackClick = {
+                    navController.popBackStack()
+                },
                 onNavigateToGroups = {
                     navController.navigate(NavRoutes.Groups.route) {
                         popUpTo(NavRoutes.Groups.route) {

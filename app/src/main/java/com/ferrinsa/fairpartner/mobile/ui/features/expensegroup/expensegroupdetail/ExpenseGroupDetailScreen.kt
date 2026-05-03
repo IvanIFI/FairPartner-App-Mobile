@@ -16,6 +16,7 @@ import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 fun ExpenseGroupDetailScreen(
     groupId: Long,
     viewModel: ExpenseGroupDetailScreenViewModel = hiltViewModel(),
+    onBackClick: () -> Unit,
     onNavigateToGroups: () -> Unit
 ) {
     val uiState = viewModel.uiState
@@ -53,6 +54,7 @@ fun ExpenseGroupDetailScreen(
         is UiState.Success -> {
             ExpenseGroupDetailScreenContent(
                 group = uiState.data,
+                onBackClick = onBackClick,
                 onEditClick = { /* TODO */ },
                 onAddUserClick = { /* TODO */ },
                 onDeleteClick = { viewModel.onDeleteClick() }
@@ -78,6 +80,7 @@ fun ExpenseGroupDetailScreenContentPreview() {
                     GroupUser(2, "Eva")
                 )
             ),
+            onBackClick = {},
             onEditClick = {},
             onAddUserClick = {},
             onDeleteClick = {}

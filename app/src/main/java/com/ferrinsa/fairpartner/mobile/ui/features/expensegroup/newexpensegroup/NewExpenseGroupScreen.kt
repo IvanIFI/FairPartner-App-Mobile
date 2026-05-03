@@ -19,7 +19,8 @@ fun NewExpenseGroupScreen(
 
     when (uiState) {
         is UiState.Success -> {
-            LaunchedEffect(Unit) {
+            LaunchedEffect(uiState) {
+                viewModel.resetState()
                 onBack()
             }
         }
@@ -38,9 +39,11 @@ fun NewExpenseGroupScreen(
         NewExpenseGroupScreenContent(
             name = viewModel.name,
             description = viewModel.description,
+            formError = viewModel.formError,
             onNameChange = viewModel::onNameChange,
             onDescriptionChange = viewModel::onDescriptionChange,
-            onSubmit = { viewModel.createGroup() }
+            onSubmit = { viewModel.createGroup() },
+            onBackClick = onBack
         )
 
         if (uiState is UiState.Loading) {
@@ -57,9 +60,11 @@ fun CreateGroupContentPreview() {
         NewExpenseGroupScreenContent(
             name = "Grupo de prueba",
             description = "Descripción de ejemplo",
+            formError = null,
             onNameChange = {},
             onDescriptionChange = {},
-            onSubmit = {}
+            onSubmit = {},
+            onBackClick = {}
         )
     }
 }

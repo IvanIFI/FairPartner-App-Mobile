@@ -53,6 +53,7 @@ fun SettlementDetailScreen(
         is UiState.Success -> {
             SettlementDetailScreenContent(
                 settlement = uiState.data,
+                onBackClick = onBack,
                 onEditClick = { /* TODO */ },
                 onDeleteClick = { viewModel.onDeleteClick() }
             )
@@ -75,6 +76,7 @@ fun SettlementDetailScreenContentPreview() {
                 amount = 20.0,
                 createdDate = "2026-04-24"
             ),
+            onBackClick = {},
             onEditClick = {},
             onDeleteClick = {}
         )

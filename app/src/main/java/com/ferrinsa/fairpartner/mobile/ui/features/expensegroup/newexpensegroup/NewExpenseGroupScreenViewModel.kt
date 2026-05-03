@@ -25,8 +25,12 @@ class NewExpenseGroupScreenViewModel @Inject constructor(
     var uiState by mutableStateOf<UiState<Unit>>(UiState.Idle)
         private set
 
+    var formError by mutableStateOf<String?>(null)
+        private set
+
     fun onNameChange(value: String) {
         name = value
+        formError = null
     }
 
     fun onDescriptionChange(value: String) {
@@ -34,9 +38,8 @@ class NewExpenseGroupScreenViewModel @Inject constructor(
     }
 
     fun createGroup() {
-
         if (name.isBlank()) {
-            uiState = UiState.Error("El nombre es obligatorio")
+            formError = "El nombre es obligatorio"
             return
         }
 

@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.domain.model.User
-import com.ferrinsa.fairpartner.mobile.ui.components.layout.CreateTopBar
+import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
 
 @Composable
 fun NewSettlementScreenContent(
@@ -35,11 +35,11 @@ fun NewSettlementScreenContent(
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
-        CreateTopBar(
+        CustomGeneralTopBar(
             title = "Nueva liquidación",
-            actionText = "Crear",
             onBackClick = onBackClick,
-            onActionClick = onSubmit
+            onActionClick = onSubmit,
+            showCreateButton = false
         )
 
         Column(
