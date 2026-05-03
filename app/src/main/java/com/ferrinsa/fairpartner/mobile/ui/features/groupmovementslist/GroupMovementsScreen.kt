@@ -13,7 +13,7 @@ import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
-fun ExpenseScreen(
+fun GroupMovementsScreen(
     groupId: Long,
     groupName: String,
     onSettleClick: () -> Unit,

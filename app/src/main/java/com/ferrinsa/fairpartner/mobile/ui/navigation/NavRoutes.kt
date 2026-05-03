@@ -4,12 +4,14 @@ import android.net.Uri
 
 sealed class NavRoutes(val route: String) {
 
-    data object Register : NavRoutes("register")
+    // AUTH ROUTES
     data object Login : NavRoutes("login")
+    data object Register : NavRoutes("register")
 
+    // ACCOUNT ROUTES
     data object Account : NavRoutes("account")
 
-    //EXPENSES GROUP ROUTES
+    // GROUP ROUTES
     data object Groups : NavRoutes("groups")
     data object CreateGroup : NavRoutes("create_group")
 
@@ -19,12 +21,14 @@ sealed class NavRoutes(val route: String) {
 
     data object UpdateGroup : NavRoutes("update_group")
 
-    //EXPENSES ROUTES
+    // GROUP MOVEMENT ROUTES
     data object Expenses : NavRoutes("expenses/{groupId}/{groupName}") {
         fun createRoute(groupId: Long, groupName: String): String {
             return "expenses/$groupId/${Uri.encode(groupName)}"
         }
     }
+
+    // EXPENSE ROUTES
     data object CreateExpense : NavRoutes("create_expense/{groupId}") {
         fun createRoute(groupId: Long): String {
             return "create_expense/$groupId"
@@ -37,9 +41,7 @@ sealed class NavRoutes(val route: String) {
 
     data object UpdateExpense : NavRoutes("update_expense")
 
-    data object Invitation : NavRoutes("invitation")
-
-    //SETTLEMENT ROUTES
+    // SETTLEMENT ROUTES
     data object CreateSettlement : NavRoutes("create_settlement/{groupId}") {
         fun createRoute(groupId: Long): String {
             return "create_settlement/$groupId"
@@ -50,4 +52,6 @@ sealed class NavRoutes(val route: String) {
         fun createRoute(settlementId: Long) = "detail_settlement/$settlementId"
     }
 
+    // INVITATION ROUTES
+    data object Invitation : NavRoutes("invitation")
 }

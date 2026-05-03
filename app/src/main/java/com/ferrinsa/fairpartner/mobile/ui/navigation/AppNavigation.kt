@@ -12,11 +12,11 @@ import com.ferrinsa.fairpartner.mobile.ui.common.FabConfig
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.MainScaffold
 import com.ferrinsa.fairpartner.mobile.ui.features.auth.login.LoginScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.expensedetail.ExpenseDetailScreen
-import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.ExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense.NewExpenseScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupdetail.ExpenseGroupDetailScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupslist.ExpenseGroupScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.newexpensegroup.NewExpenseGroupScreen
+import com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist.GroupMovementsScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.settlement.newsettlement.NewSettlementScreen
 import com.ferrinsa.fairpartner.mobile.ui.features.settlement.settlementdetail.SettlementDetailScreen
 
@@ -32,6 +32,7 @@ fun AppNavigation() {
         startDestination = NavRoutes.Login.route
     ) {
 
+        // AUTH ROUTES
         composable(NavRoutes.Login.route) {
             LoginScreen(
                 onLoginSuccess = {
@@ -46,10 +47,12 @@ fun AppNavigation() {
             // TODO RegisterScreen
         }
 
+        // ACCOUNT ROUTES
         composable(NavRoutes.Account.route) {
             // TODO AccountScreen
         }
 
+        // GROUP ROUTES
         composable(NavRoutes.Groups.route) {
             MainScaffold(
                 fabConfig = FabConfig(
@@ -69,7 +72,6 @@ fun AppNavigation() {
             }
         }
 
-
         composable(NavRoutes.CreateGroup.route) {
             NewExpenseGroupScreen(
                 onBack = { navController.popBackStack() }
@@ -82,7 +84,6 @@ fun AppNavigation() {
                 navArgument("groupId") { type = NavType.LongType }
             )
         ) { backStackEntry ->
-
             val groupId = requireNotNull(
                 backStackEntry.arguments?.getLong("groupId")
             )
@@ -106,6 +107,7 @@ fun AppNavigation() {
             // TODO UpdateGroupScreen
         }
 
+        // GROUP MOVEMENT ROUTES
         composable(
             route = NavRoutes.Expenses.route,
             arguments = listOf(
@@ -113,9 +115,7 @@ fun AppNavigation() {
                 navArgument("groupName") { type = NavType.StringType }
             )
         ) { backStackEntry ->
-
             val groupId = requireNotNull(backStackEntry.arguments?.getLong("groupId"))
-
             val groupName = Uri.decode(
                 backStackEntry.arguments?.getString("groupName") ?: ""
             )
@@ -130,7 +130,7 @@ fun AppNavigation() {
                     }
                 )
             ) {
-                ExpenseScreen(
+                GroupMovementsScreen(
                     groupId = groupId,
                     groupName = groupName,
                     onSettleClick = {
@@ -157,6 +157,7 @@ fun AppNavigation() {
             }
         }
 
+        // EXPENSE ROUTES
         composable(
             route = NavRoutes.CreateExpense.route,
             arguments = listOf(
@@ -164,7 +165,6 @@ fun AppNavigation() {
             )
         ) { backStackEntry ->
             val groupId = requireNotNull(backStackEntry.arguments?.getLong("groupId"))
-
             NewExpenseScreen(
                 groupId = groupId,
                 onBackClick = {
@@ -179,11 +179,9 @@ fun AppNavigation() {
                 navArgument("expenseId") { type = NavType.LongType }
             )
         ) { backStackEntry ->
-
             val expenseId = requireNotNull(
                 backStackEntry.arguments?.getLong("expenseId")
             )
-
             ExpenseDetailScreen(
                 expenseId = expenseId,
                 onBack = { navController.popBackStack() }
@@ -194,17 +192,15 @@ fun AppNavigation() {
             // TODO UpdateExpenseScreen
         }
 
-        composable(NavRoutes.Invitation.route) {
-            // TODO InvitationScreen
-        }
-
+        // SETTLEMENT ROUTES
         composable(
             route = NavRoutes.CreateSettlement.route,
-            arguments = listOf(navArgument("groupId") { type = NavType.LongType })
+            arguments = listOf(
+                navArgument("groupId") { type = NavType.LongType }
+            )
         ) { backStackEntry ->
-
-            val groupId = backStackEntry.arguments?.getLong("groupId") ?: return@composable
-
+            val groupId = backStackEntry.arguments?.getLong("groupId")
+                ?: return@composable
             NewSettlementScreen(
                 groupId = groupId,
                 onBackClick = { navController.popBackStack() }
@@ -217,15 +213,18 @@ fun AppNavigation() {
                 navArgument("settlementId") { type = NavType.LongType }
             )
         ) { backStackEntry ->
-
             val settlementId = requireNotNull(
                 backStackEntry.arguments?.getLong("settlementId")
             )
-
             SettlementDetailScreen(
                 settlementId = settlementId,
                 onBack = { navController.popBackStack() }
             )
+        }
+
+        // INVITATION ROUTES
+        composable(NavRoutes.Invitation.route) {
+            // TODO InvitationScreen
         }
     }
 
