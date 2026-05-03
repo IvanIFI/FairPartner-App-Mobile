@@ -7,6 +7,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
+import com.ferrinsa.fairpartner.mobile.ui.components.ConfirmDeleteDialog
 import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
 import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
@@ -18,9 +19,25 @@ fun SettlementDetailScreen(
     onBack: () -> Unit
 ) {
     val uiState = viewModel.uiState
+    val showDialog = viewModel.showDeleteDialog
 
     LaunchedEffect(settlementId) {
         viewModel.loadSettlement(settlementId)
+    }
+
+    if (showDialog) {
+        ConfirmDeleteDialog(
+            title = "Eliminar liquidación",
+            message = "¿Seguro que quieres eliminar esta liquidación?",
+            onConfirm = {
+                viewModel.onDeleteDismiss()
+                viewModel.deleteSettlement(settlementId)
+                onBack()
+            },
+            onDismiss = {
+                viewModel.onDeleteDismiss()
+            }
+        )
     }
 
     when (uiState) {
@@ -37,7 +54,7 @@ fun SettlementDetailScreen(
             SettlementDetailScreenContent(
                 settlement = uiState.data,
                 onEditClick = { /* TODO */ },
-                onDeleteClick = { /* TODO */ }
+                onDeleteClick = { viewModel.onDeleteClick() }
             )
         }
 

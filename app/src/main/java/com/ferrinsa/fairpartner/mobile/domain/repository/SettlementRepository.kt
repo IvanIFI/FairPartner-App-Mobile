@@ -14,4 +14,6 @@ interface SettlementRepository {
         amount: Double
     ): Settlement
 
+    suspend fun deleteSettlement(settlementId: Long)
+
 }

@@ -32,4 +32,8 @@ class SettlementRepositoryImpl @Inject constructor(private val api: SettlementAp
         ).toDomain()
     }
 
+    override suspend fun deleteSettlement(settlementId: Long) {
+        api.deleteSettlement(settlementId)
+    }
+
 }
