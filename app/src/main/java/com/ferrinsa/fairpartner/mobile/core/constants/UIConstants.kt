@@ -2,90 +2,87 @@ package com.ferrinsa.fairpartner.mobile.core.constants
 
 object UIConstants {
 
-    const val TOPBAR_ACCOUNT = "Cuenta"
-    const val GROUP_CARD = "Grupo"
-
-    const val FAB_NEW_GROUP = "Nuevo grupo"
-    const val FAB_NEW_EXPENSE = "Nuevo gasto"
-    const val NEW_SETTLEMENT_BUTTON = "Liquidar"
-
-    const val ERROR_CONTENT_BUTTON = "Reintentar"
-
-    const val ERROR_TITLE_DIALOG = "Ha ocurrido un error"
-    const val CONFIRM_BUTTON_DIALOG = "Ok"
-
-    const val UPDATE_GROUP_BUTTON = "Modificar grupo"
-    const val EXPORT_BUTTON = "Exportar"
-
+    // GENERAL
+    const val APP_LOGO_DESCRIPTION = "Logo"
     const val CURRENCY_TEXT = "Euros:"
+    const val CURRENCY_LABEL_SUFFIX = "(€)"
 
+    // TOP BARS
+    const val TOPBAR_ACCOUNT = "Cuenta"
     const val CREATE_TOPBAR_TITLE = "Añadir gasto"
     const val CREATE_TOPBAR_ACTION_TEXT = "Crear"
-
-    const val CONFIG_PAYER_BUTTON = "Seleccionar pagador"
-
-    const val SELECT_PAYER_TITLE = "Seleccionar pagador"
-    const val SELECT_PAY_TYPE_TITLE = "Tipo de reparto"
-    const val EQUAL_TYPE_PAY = "A partes iguales"
-    const val MANUAL_TYPE_PAY = "Manual"
-    const val CONFIRM_BUTTON_CONFIG_PAYER = "Confirmar"
-
-    const val CARD_TITLE_SETTLEMENT = "Liquidación"
-
     const val ACTION_TEXT_CREATE_TOP_BAR = "Crear"
 
     const val GENERAL_TOP_BAR_TITLE_DETAIL_GRUP = "Detalle grupo"
     const val GENERAL_TOP_BAR_TITLE_DETAIL_EXPENSE = "Detalle gasto"
     const val GENERAL_TOP_BAR_TITLE_DETAIL_SETTLEMENT = "Detalle liquidación"
     const val GENERAL_TOP_BAR_TITLE_NEW_SETTLEMENT = "Nueva liquidación"
+    const val GENERAL_TOP_BAR_TITLE_NEW_GROUP = "Nuevo grupo"
 
-
-    const val NEW_SETTLEMENT_PAY_TO_LABEL = "Pagar a"
+    // BUTTONS
+    const val LOGIN_BUTTON_TEXT = "Login"
+    const val NEW_GROUP_CREATE_BUTTON = "Crear grupo"
+    const val NEW_SETTLEMENT_BUTTON = "Liquidar"
     const val NEW_SETTLEMENT_CREATE_BUTTON = "Crear liquidación"
+    const val CONFIG_PAYER_BUTTON = "Seleccionar pagador"
+    const val CONFIRM_BUTTON_CONFIG_PAYER = "Confirmar"
+    const val UPDATE_GROUP_BUTTON = "Modificar grupo"
+    const val EXPORT_BUTTON = "Exportar"
 
+    // FAB
+    const val FAB_NEW_GROUP = "Nuevo grupo"
+    const val FAB_NEW_EXPENSE = "Nuevo gasto"
 
-
-    const val NEW_SETTLEMENT_AMOUNT_LABEL = "Cantidad"
+    // INPUT LABELS
     const val NEW_GROUP_NAME_LABEL = "Nombre"
     const val NEW_GROUP_DESCRIPTION_LABEL = "Descripción"
+
     const val NEW_EXPENSE_TITLE_LABEL = "Título gasto"
     const val NEW_EXPENSE_DESCRIPTION_LABEL = "Descripción gasto"
     const val NEW_EXPENSE_AMOUNT_LABEL = "Cantidad"
 
+    const val NEW_SETTLEMENT_PAY_TO_LABEL = "Pagar a"
+    const val NEW_SETTLEMENT_AMOUNT_LABEL = "Cantidad"
 
-    const val DELETE_SETTLEMENT_DIALOG_TITLE = "Eliminar liquidación"
-    const val DELETE_SETTLEMENT_DIALOG_MESSAGE = "¿Seguro que quieres eliminar esta liquidación?"
-
-    const val SETTLEMENT_DETAIL_TITLE = "Liquidación"
-    const val SETTLEMENT_DETAIL_EDIT_BUTTON = "Editar liquidación"
-    const val SETTLEMENT_DETAIL_DELETE_BUTTON = "Eliminar liquidación"
-
-    const val GENERAL_TOP_BAR_TITLE_NEW_GROUP = "Nuevo grupo"
-
-    const val NEW_GROUP_CREATE_BUTTON = "Crear grupo"
-
-
-
-
-    const val DELETE_GROUP_DIALOG_TITLE = "Eliminar grupo"
-    const val DELETE_GROUP_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este grupo?"
+    // SECTIONS / TITLES
+    const val GROUP_CARD = "Grupo"
+    const val CARD_TITLE_SETTLEMENT = "Liquidación"
 
     const val GROUP_DETAIL_PARTICIPANTS_TITLE = "Participantes"
+
+    const val SETTLEMENT_DETAIL_TITLE = "Liquidación"
+    const val EXPENSE_DETAIL_SPLIT_TITLE = "Reparto"
+    const val EXPENSE_DETAIL_TOTAL_PREFIX = "Total:"
+
+    // ACTION BUTTON TEXTS (DETAIL SCREENS)
     const val GROUP_DETAIL_EDIT_BUTTON = "Editar grupo"
     const val GROUP_DETAIL_ADD_USER_BUTTON = "Añadir participante"
     const val GROUP_DETAIL_DELETE_BUTTON = "Eliminar grupo"
 
-    const val CURRENCY_LABEL_SUFFIX = "(€)"
+    const val SETTLEMENT_DETAIL_EDIT_BUTTON = "Editar liquidación"
+    const val SETTLEMENT_DETAIL_DELETE_BUTTON = "Eliminar liquidación"
+
+    const val EXPENSE_DETAIL_EDIT_BUTTON = "Editar gasto"
+    const val EXPENSE_DETAIL_DELETE_BUTTON = "Eliminar gasto"
+
+    // DIALOGS
+    const val ERROR_TITLE_DIALOG = "Ha ocurrido un error"
+    const val CONFIRM_BUTTON_DIALOG = "Ok"
+    const val ERROR_CONTENT_BUTTON = "Reintentar"
+
+    const val DELETE_GROUP_DIALOG_TITLE = "Eliminar grupo"
+    const val DELETE_GROUP_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este grupo?"
 
     const val DELETE_EXPENSE_DIALOG_TITLE = "Eliminar gasto"
     const val DELETE_EXPENSE_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este gasto?"
 
-    const val EXPENSE_DETAIL_TOTAL_PREFIX = "Total:"
-    const val EXPENSE_DETAIL_SPLIT_TITLE = "Reparto"
-    const val EXPENSE_DETAIL_EDIT_BUTTON = "Editar gasto"
-    const val EXPENSE_DETAIL_DELETE_BUTTON = "Eliminar gasto"
+    const val DELETE_SETTLEMENT_DIALOG_TITLE = "Eliminar liquidación"
+    const val DELETE_SETTLEMENT_DIALOG_MESSAGE = "¿Seguro que quieres eliminar esta liquidación?"
 
-    const val LOGIN_BUTTON_TEXT = "Login"
-    const val APP_LOGO_DESCRIPTION = "Logo"
+    // PAYER SHEET
+    const val SELECT_PAYER_TITLE = "Seleccionar pagador"
+    const val SELECT_PAY_TYPE_TITLE = "Tipo de reparto"
+    const val EQUAL_TYPE_PAY = "A partes iguales"
+    const val MANUAL_TYPE_PAY = "Manual"
 
 }
