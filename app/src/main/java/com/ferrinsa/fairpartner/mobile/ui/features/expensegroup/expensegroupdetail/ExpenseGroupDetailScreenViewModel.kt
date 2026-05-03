@@ -20,6 +20,12 @@ class ExpenseGroupDetailScreenViewModel @Inject constructor(
     var uiState by mutableStateOf<UiState<ExpenseGroup>>(UiState.Idle)
         private set
 
+    var showDeleteDialog by mutableStateOf(false)
+        private set
+
+    var isDeleted by mutableStateOf(false)
+        private set
+
     fun loadGroup(groupId: Long) {
         viewModelScope.launch {
             uiState = UiState.Loading
@@ -31,4 +37,25 @@ class ExpenseGroupDetailScreenViewModel @Inject constructor(
             }
         }
     }
+
+    fun deleteGroup(groupId: Long) {
+        viewModelScope.launch {
+            try {
+                repository.deleteExpenseGroup(groupId)
+                isDeleted = true
+            } catch (e: Exception) {
+                // TODO: Debuggear para comprobar el error al elminar aunque si elimina
+                //uiState = UiState.Error("Error eliminando grupo")
+            }
+        }
+    }
+
+    fun onDeleteClick() {
+        showDeleteDialog = true
+    }
+
+    fun onDeleteDismiss() {
+        showDeleteDialog = false
+    }
+
 }

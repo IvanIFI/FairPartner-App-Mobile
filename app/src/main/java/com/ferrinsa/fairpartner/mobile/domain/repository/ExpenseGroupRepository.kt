@@ -14,4 +14,6 @@ interface ExpenseGroupRepository {
         icon: String
     )
 
+    suspend fun deleteExpenseGroup(groupId: Long)
+
 }

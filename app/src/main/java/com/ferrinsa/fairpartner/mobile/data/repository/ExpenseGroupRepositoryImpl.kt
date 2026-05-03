@@ -28,4 +28,8 @@ class ExpenseGroupRepositoryImpl @Inject constructor(private val api: ExpenseGro
         )
     }
 
+    override suspend fun deleteExpenseGroup(groupId: Long) {
+        api.deleteExpenseGroup(groupId)
+    }
+
 }

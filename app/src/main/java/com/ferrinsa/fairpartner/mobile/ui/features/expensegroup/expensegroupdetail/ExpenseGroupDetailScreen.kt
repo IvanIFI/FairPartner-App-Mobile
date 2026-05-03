@@ -8,6 +8,7 @@ import com.ferrinsa.fairpartner.mobile.ui.components.ErrorContent
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
+import com.ferrinsa.fairpartner.mobile.ui.components.ConfirmDeleteDialog
 import com.ferrinsa.fairpartner.mobile.ui.components.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
@@ -15,12 +16,28 @@ import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 fun ExpenseGroupDetailScreen(
     groupId: Long,
     viewModel: ExpenseGroupDetailScreenViewModel = hiltViewModel(),
-    onBack: () -> Unit
+    onNavigateToGroups: () -> Unit
 ) {
     val uiState = viewModel.uiState
+    val showDialog = viewModel.showDeleteDialog
 
     LaunchedEffect(groupId) {
         viewModel.loadGroup(groupId)
+    }
+
+    if (showDialog) {
+        ConfirmDeleteDialog(
+            title = "Eliminar grupo",
+            message = "¿Seguro que quieres eliminar este grupo?",
+            onConfirm = {
+                viewModel.onDeleteDismiss()
+                viewModel.deleteGroup(groupId)
+                onNavigateToGroups()
+            },
+            onDismiss = {
+                viewModel.onDeleteDismiss()
+            }
+        )
     }
 
     when (uiState) {
@@ -38,7 +55,7 @@ fun ExpenseGroupDetailScreen(
                 group = uiState.data,
                 onEditClick = { /* TODO */ },
                 onAddUserClick = { /* TODO */ },
-                onDeleteClick = { /* TODO */ }
+                onDeleteClick = { viewModel.onDeleteClick() }
             )
         }
 
