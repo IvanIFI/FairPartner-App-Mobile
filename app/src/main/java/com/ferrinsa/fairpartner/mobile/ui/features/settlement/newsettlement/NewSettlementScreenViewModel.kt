@@ -40,15 +40,6 @@ class NewSettlementScreenViewModel @Inject constructor(
     var formError by mutableStateOf<String?>(null)
         private set
 
-    fun onAmountChange(value: String) {
-        amount = value
-        formError = null
-    }
-
-    fun onUserSelected(userId: Long) {
-        selectedUserId = userId
-        formError = null
-    }
 
     fun loadGroup(groupId: Long) {
         viewModelScope.launch {
@@ -85,22 +76,11 @@ class NewSettlementScreenViewModel @Inject constructor(
 
     fun createSettlement(groupId: Long) {
         val amountValue = amount.toDoubleOrNull()
+        val validationError = validateForm(amountValue)
 
-        when {
-            selectedUserId == null -> {
-                formError = ValidationConstants.SETTLEMENT_USER_REQUIRED
-                return
-            }
-
-            amount.isBlank() -> {
-                formError = ValidationConstants.SETTLEMENT_AMOUNT_REQUIRED
-                return
-            }
-
-            amountValue == null || amountValue <= 0 -> {
-                formError = ValidationConstants.SETTLEMENT_INVALID_AMOUNT
-                return
-            }
+        if (validationError != null) {
+            formError = validationError
+            return
         }
 
         viewModelScope.launch {
@@ -124,6 +104,16 @@ class NewSettlementScreenViewModel @Inject constructor(
         }
     }
 
+    fun onAmountChange(value: String) {
+        amount = value
+        formError = null
+    }
+
+    fun onUserSelected(userId: Long) {
+        selectedUserId = userId
+        formError = null
+    }
+
     fun resetState() {
         uiState = UiState.Idle
     }
@@ -133,4 +123,12 @@ class NewSettlementScreenViewModel @Inject constructor(
         selectedUserId = null
         formError = null
     }
+
+    private fun validateForm(amountValue: Double?): String? = when {
+        selectedUserId == null -> ValidationConstants.SETTLEMENT_USER_REQUIRED
+        amount.isBlank() -> ValidationConstants.SETTLEMENT_AMOUNT_REQUIRED
+        amountValue == null || amountValue <= 0 -> ValidationConstants.SETTLEMENT_INVALID_AMOUNT
+        else -> null
+    }
+
 }
