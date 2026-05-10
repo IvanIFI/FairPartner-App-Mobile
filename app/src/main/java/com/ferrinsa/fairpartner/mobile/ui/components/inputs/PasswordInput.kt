@@ -1,5 +1,6 @@
 package com.ferrinsa.fairpartner.mobile.ui.components.inputs
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -14,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun PasswordInput(
@@ -28,6 +30,7 @@ fun PasswordInput(
         onValueChange = onValueChange,
         label = { Text("Password") },
         singleLine = true,
+        shape = RoundedCornerShape(24.dp),
 
         visualTransformation = if (passwordVisible)
             VisualTransformation.None

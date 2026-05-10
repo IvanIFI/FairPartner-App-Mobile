@@ -22,7 +22,8 @@ fun LoginScreen(
         onEmailChange = viewModel::onEmailChange,
         onPasswordChange = viewModel::onPasswordChange,
         onLogin = { viewModel.login() },
-        onNavigateToRegister = onNavigateToRegister
+        onNavigateToRegister = onNavigateToRegister,
+        onForgotPasswordClick = {}
     )
 
     if (uiState is UiState.Success) {
@@ -47,7 +48,8 @@ fun LoginScreenPreview() {
             onEmailChange = {},
             onPasswordChange = {},
             onLogin = {},
-            onNavigateToRegister = {}
+            onNavigateToRegister = {},
+            onForgotPasswordClick = {}
         )
     }
 }
