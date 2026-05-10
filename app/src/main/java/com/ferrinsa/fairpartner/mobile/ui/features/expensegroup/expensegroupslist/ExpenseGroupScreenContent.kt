@@ -1,18 +1,36 @@
 package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.expensegroupslist
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ferrinsa.fairpartner.mobile.R
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
@@ -30,7 +48,6 @@ fun ExpenseGroupScreenContent(
 ) {
 
     val isRefreshing = uiState is UiState.Loading
-
     val pullRefreshState = rememberPullRefreshState(
         refreshing = isRefreshing,
         onRefresh = { onLoad() }
@@ -45,24 +62,79 @@ fun ExpenseGroupScreenContent(
             .fillMaxSize()
             .pullRefresh(pullRefreshState)
     ) {
-
-        when (uiState) {
-            is UiState.Loading -> LoadingOverlay()
-            is UiState.Error -> {
-                ErrorContent(
-                    message = uiState.message,
-                    onRetry = { onLoad() }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .clip(RoundedCornerShape(24.dp))
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.img_background_title_groups),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
                 )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.White.copy(alpha = 0.20f))
+                )
+
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(start = 16.dp)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Color.White.copy(alpha = 0.78f))
+                        .border(
+                            width = 1.dp,
+                            color = Color.White.copy(alpha = 0.65f),
+                            shape = RoundedCornerShape(22.dp)
+                        )
+                        .padding(horizontal = 18.dp, vertical = 12.dp)
+                ) {
+                    Column {
+                        Text(
+                            text = UIConstants.GROUPS_SCREEN_TITLE,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 30.sp,
+                            color = Color(0xFF1F3A28)
+                        )
+
+                        Text(
+                            text = UIConstants.GROUPS_SCREEN_SUBTITLE,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = Color(0xFF5F6B60)
+                        )
+                    }
+                }
             }
 
-            is UiState.Success -> {
-                GroupList(
-                    groups = uiState.data,
-                    onGroupClick = onGroupClick
-                )
-            }
+            when (uiState) {
+                is UiState.Loading -> LoadingOverlay()
+                is UiState.Error -> {
+                    ErrorContent(
+                        message = uiState.message,
+                        onRetry = { onLoad() }
+                    )
+                }
 
-            else -> {}
+                is UiState.Success -> {
+                    GroupList(
+                        groups = uiState.data,
+                        onGroupClick = onGroupClick
+                    )
+                }
+
+                else -> {}
+            }
         }
 
     }
@@ -73,25 +145,32 @@ fun GroupList(
     groups: List<ExpenseGroup>,
     onGroupClick: (ExpenseGroup) -> Unit
 ) {
-    if (groups.isEmpty()) {
-        EmptyStateContentCard(
-            title = UIConstants.EMPTY_GROUPS_TITLE,
-            message = UIConstants.EMPTY_GROUPS_MESSAGE
-        )
-    } else {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(groups) { group ->
-                GroupCard(
-                    group = group,
-                    onClick = { onGroupClick(group) }
-                )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
+    ) {
+        Spacer(modifier = Modifier.height(20.dp))
+
+        if (groups.isEmpty()) {
+            EmptyStateContentCard(
+                title = UIConstants.EMPTY_GROUPS_TITLE,
+                message = UIConstants.EMPTY_GROUPS_MESSAGE
+            )
+        } else {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(groups) { group ->
+                    GroupCard(
+                        group = group,
+                        onClick = { onGroupClick(group) }
+                    )
+                }
             }
         }
     }
+
 }
 
