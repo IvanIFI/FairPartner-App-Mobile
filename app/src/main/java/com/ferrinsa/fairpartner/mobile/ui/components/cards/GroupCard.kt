@@ -23,7 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseGroup
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerBackground
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
+import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 
 @Composable
 fun GroupCard(
@@ -40,7 +42,7 @@ fun GroupCard(
             Color(0xFFD8CBB8)
         ),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = FairPartnerBackground,
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(
@@ -64,7 +66,7 @@ fun GroupCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Group,
+                    imageVector = UtilsUI.getGroupIcon(group.icon),
                     contentDescription = UIConstants.GROUP_CARD,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(32.dp)
