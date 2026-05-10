@@ -71,8 +71,6 @@ fun LoginScreenContent(
                 modifier = Modifier.size(350.dp)
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
-
             EmailInput(
                 value = email,
                 onValueChange = onEmailChange

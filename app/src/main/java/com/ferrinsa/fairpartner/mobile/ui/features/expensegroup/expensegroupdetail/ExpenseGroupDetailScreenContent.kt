@@ -37,7 +37,7 @@ fun ExpenseGroupDetailScreenContent(
             .padding(16.dp)
     ) {
         CustomGeneralTopBar(
-            title = UIConstants.GENERAL_TOP_BAR_TITLE_DETAIL_GRUP,
+            title = UIConstants.GENERAL_TOP_BAR_TITLE_DETAIL_GROUP,
             onBackClick = onBackClick,
             showCreateButton = false
         )
