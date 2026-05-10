@@ -13,6 +13,7 @@ interface ExpenseRepository {
         categoryId: Long,
         name: String,
         description: String?,
+        icon: String?,
         amount: Double,
         payerUserId: Long,
         shares: List<Pair<Long, Double>>

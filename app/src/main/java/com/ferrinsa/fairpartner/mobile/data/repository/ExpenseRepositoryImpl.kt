@@ -21,6 +21,7 @@ class ExpenseRepositoryImpl @Inject constructor(private val api: ExpenseApi) : E
         categoryId: Long,
         name: String,
         description: String?,
+        icon: String?,
         amount: Double,
         payerUserId: Long,
         shares: List<Pair<Long, Double>>
@@ -30,6 +31,7 @@ class ExpenseRepositoryImpl @Inject constructor(private val api: ExpenseApi) : E
             categoryId = categoryId,
             name = name,
             description = description,
+            icon = icon,
             amount = amount,
             payerUserId = payerUserId,
             expenseShares = shares.map { share ->

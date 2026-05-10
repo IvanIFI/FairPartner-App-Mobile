@@ -5,6 +5,7 @@ data class CreateExpenseRequestDto(
     val categoryId: Long,
     val name: String,
     val description: String?,
+    val icon: String?,
     val amount: Double,
     val payerUserId: Long,
     val expenseShares: List<ExpenseShareRequestDto>

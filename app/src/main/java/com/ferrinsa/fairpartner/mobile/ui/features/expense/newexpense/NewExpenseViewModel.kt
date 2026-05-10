@@ -171,6 +171,7 @@ class NewExpenseViewModel @Inject constructor(
                     categoryId = DefaultConstants.DEFAULT_EXPENSE_CATEGORY_ID,
                     name = title,
                     description = description,
+                    icon = DefaultConstants.DEFAULT_EXPENSE_ICON,
                     amount = totalAmount,
                     payerUserId = selectedUserId!!,
                     shares = shares
