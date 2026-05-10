@@ -1,21 +1,35 @@
 package com.ferrinsa.fairpartner.mobile.ui.features.expensegroup.newexpensegroup
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
-
+import com.ferrinsa.fairpartner.mobile.ui.components.inputs.GeneralTextField
+import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerBackground
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerPrimary
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerSecondary
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTertiary
 
 @Composable
 fun NewExpenseGroupScreenContent(
@@ -27,7 +41,13 @@ fun NewExpenseGroupScreenContent(
     onSubmit: () -> Unit,
     onBackClick: () -> Unit
 ) {
-    Column(modifier = Modifier.padding(16.dp)) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .padding(16.dp)
+    ) {
 
         CustomGeneralTopBar(
             title = UIConstants.GENERAL_TOP_BAR_TITLE_NEW_GROUP,
@@ -36,35 +56,106 @@ fun NewExpenseGroupScreenContent(
             showCreateButton = false
         )
 
-        OutlinedTextField(
-            value = name,
-            onValueChange = onNameChange,
-            label = { Text(UIConstants.NEW_GROUP_NAME_LABEL) }
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(56.dp))
 
-        OutlinedTextField(
-            value = description,
-            onValueChange = onDescriptionChange,
-            label = { Text(UIConstants.NEW_GROUP_DESCRIPTION_LABEL) }
-        )
-
-        if (formError != null) {
             Text(
-                text = formError,
-                color = Color.Red,
-                modifier = Modifier.fillMaxWidth(),
+                text = UIConstants.NEW_GROUP_SCREEN_TITLE,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color(0xFF1F3A28)
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = UIConstants.NEW_GROUP_SCREEN_SUBTITLE,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
+
+            Spacer(modifier = Modifier.height(40.dp))
+
+            GeneralTextField(
+                value = name,
+                onValueChange = onNameChange,
+                label = UIConstants.NEW_GROUP_NAME_LABEL
+            )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            GeneralTextField(
+                value = description,
+                onValueChange = onDescriptionChange,
+                label = UIConstants.NEW_GROUP_DESCRIPTION_LABEL,
+                singleLine = false,
+                height = 130.dp
+            )
+
+            if (formError != null) {
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Text(
+                    text = formError,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
+
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            Button(
+                onClick = onSubmit,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(18.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent
+                ),
+                contentPadding = PaddingValues(),
+                elevation = ButtonDefaults.buttonElevation(
+                    defaultElevation = 2.dp
+                )
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(
+                                    FairPartnerPrimary,
+                                    FairPartnerSecondary,
+                                    FairPartnerTertiary
+                                )
+                            ),
+                            shape = RoundedCornerShape(18.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+
+                    Text(
+                        text = UIConstants.NEW_GROUP_CREATE_BUTTON,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+
+                }
+            }
+
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(onClick = onSubmit) {
-            Text(UIConstants.NEW_GROUP_CREATE_BUTTON)
-        }
     }
 
 }
-
