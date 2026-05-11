@@ -16,7 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,7 +38,7 @@ fun GroupCard(
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(
             width = 1.dp,
-            Color(0xFFD8CBB8)
+            MaterialTheme.colorScheme.outline
         ),
         colors = CardDefaults.cardColors(
             containerColor = FairPartnerBackground,

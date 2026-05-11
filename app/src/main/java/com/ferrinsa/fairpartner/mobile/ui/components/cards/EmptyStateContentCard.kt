@@ -19,7 +19,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 
 @Composable
@@ -53,7 +52,7 @@ fun EmptyStateContentCard(
             text = title,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1F3A28),
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
         )
 
@@ -62,7 +61,7 @@ fun EmptyStateContentCard(
         Text(
             text = message,
             style = MaterialTheme.typography.bodyLarge,
-            color = Color(0xFF6B7280),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
     }

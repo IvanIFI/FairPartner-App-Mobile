@@ -11,14 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerBackground
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
@@ -33,10 +31,10 @@ fun SettlementCard(
         shape = RoundedCornerShape(24.dp),
         border = BorderStroke(
             width = 1.dp,
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+            color = MaterialTheme.colorScheme.outline
         ),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFF1F7F3)
+            containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 1.dp
@@ -69,7 +67,7 @@ fun SettlementCard(
                         text = settlement.fromUser.name,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF1F3A28)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -95,7 +93,7 @@ fun SettlementCard(
                         text = settlement.toUser.name,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF1F3A28)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
 

@@ -53,7 +53,7 @@ fun ExpenseCard(
                         .width(4.dp)
                         .height(56.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(Color(0xFFD8CBB8))
+                        .background(MaterialTheme.colorScheme.outline)
                 )
 
                 Spacer(modifier = Modifier.width(14.dp))
@@ -85,7 +85,7 @@ fun ExpenseCard(
                         text = expense.name,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1F3A28)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(2.dp))
@@ -110,7 +110,7 @@ fun ExpenseCard(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(18.dp))
-                        .background(Color.White)
+                        .background(MaterialTheme.colorScheme.surface)
                         .border(
                             width = 1.dp,
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
@@ -124,7 +124,7 @@ fun ExpenseCard(
                         text = "${expense.amount}€",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.ExtraBold,
-                        color = Color(0xFF1F3A28)
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                 }

@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
@@ -31,7 +30,7 @@ fun SettlementDetailScreenContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(16.dp)
     ) {
         CustomGeneralTopBar(
@@ -82,7 +81,7 @@ fun SettlementDetailScreenContent(
                 text = settlement.fromUser.name,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color(0xFF1F3A28)
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.width(12.dp))
@@ -108,7 +107,7 @@ fun SettlementDetailScreenContent(
                 text = settlement.toUser.name,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color(0xFF1F3A28)
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
 
@@ -127,7 +126,7 @@ fun SettlementDetailScreenContent(
             text = "%.2f€".format(settlement.amount),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
-            color = Color(0xFF1F3A28)
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Spacer(modifier = Modifier.height(24.dp))

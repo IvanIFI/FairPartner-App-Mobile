@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,7 +32,7 @@ fun ExpenseDetailScreenContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(16.dp)
     ) {
         CustomGeneralTopBar(
@@ -79,7 +78,7 @@ fun ExpenseDetailScreenContent(
             text = expense.name,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
-            color = Color(0xFF1F3A28)
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -115,7 +114,7 @@ fun ExpenseDetailScreenContent(
             text = "${expense.amount}€",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
-            color = Color(0xFF1F3A28)
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -124,7 +123,7 @@ fun ExpenseDetailScreenContent(
             text = UIConstants.EXPENSE_DETAIL_SPLIT_TITLE,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1F3A28)
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -165,7 +164,7 @@ fun ExpenseDetailScreenContent(
                     text = "${share.amount}€",
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1F3A28)
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         }

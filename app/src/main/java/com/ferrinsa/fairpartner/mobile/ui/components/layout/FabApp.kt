@@ -7,11 +7,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,9 +21,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerPrimary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerSecondary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTertiary
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
@@ -35,7 +32,7 @@ fun FairPartnerFab(
     FloatingActionButton(
         onClick = onClick,
         modifier = modifier,
-        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+        containerColor = Color.Transparent,
         elevation = FloatingActionButtonDefaults.elevation(
             defaultElevation = 6.dp
         )
@@ -46,12 +43,12 @@ fun FairPartnerFab(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFF1F6A38),
-                            Color(0xFF2E7D32)
+                            MaterialTheme.colorScheme.secondary,
+                            MaterialTheme.colorScheme.primary
                         )
                     )
                 ),
-            color = androidx.compose.ui.graphics.Color.Transparent
+            color = Color.Transparent
         ) {
             Row(
                 modifier = Modifier.padding(

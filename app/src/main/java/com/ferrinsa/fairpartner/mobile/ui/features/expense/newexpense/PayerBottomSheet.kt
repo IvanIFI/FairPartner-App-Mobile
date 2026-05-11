@@ -16,9 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.GeneralTextField
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerPrimary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerSecondary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTertiary
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 enum class SplitType {
@@ -41,14 +38,14 @@ fun PayerBottomSheet(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 20.dp, vertical = 24.dp)
     ) {
         Text(
             text = UIConstants.SELECT_PAYER_TITLE,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.ExtraBold,
-            color = Color(0xFF1F3A28)
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -76,7 +73,7 @@ fun PayerBottomSheet(
             text = UIConstants.SELECT_PAY_TYPE_TITLE,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1F3A28)
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -146,9 +143,9 @@ fun PayerBottomSheet(
                     .background(
                         brush = Brush.horizontalGradient(
                             colors = listOf(
-                                FairPartnerPrimary,
-                                FairPartnerSecondary,
-                                FairPartnerTertiary
+                                MaterialTheme.colorScheme.primary,
+                                MaterialTheme.colorScheme.secondary,
+                                MaterialTheme.colorScheme.tertiary
                             )
                         ),
                         shape = RoundedCornerShape(18.dp)

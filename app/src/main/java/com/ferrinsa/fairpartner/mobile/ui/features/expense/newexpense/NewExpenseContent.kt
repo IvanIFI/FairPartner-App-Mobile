@@ -17,9 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.GeneralTextField
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerPrimary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerSecondary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTertiary
+
 
 @Composable
 fun NewExpenseScreenContent(
@@ -37,7 +35,7 @@ fun NewExpenseScreenContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(16.dp)
     ) {
         CustomGeneralTopBar(
@@ -61,7 +59,7 @@ fun NewExpenseScreenContent(
                 text = UIConstants.NEW_EXPENSE_SCREEN_TITLE,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color(0xFF1F3A28)
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -132,9 +130,9 @@ fun NewExpenseScreenContent(
                         .background(
                             brush = Brush.horizontalGradient(
                                 colors = listOf(
-                                    FairPartnerPrimary,
-                                    FairPartnerSecondary,
-                                    FairPartnerTertiary
+                                    MaterialTheme.colorScheme.primary,
+                                    MaterialTheme.colorScheme.secondary,
+                                    MaterialTheme.colorScheme.tertiary
                                 )
                             ),
                             shape = RoundedCornerShape(18.dp)

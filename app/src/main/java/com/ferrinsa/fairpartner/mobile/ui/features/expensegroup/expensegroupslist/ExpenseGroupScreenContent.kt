@@ -24,7 +24,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -83,7 +82,7 @@ fun ExpenseGroupScreenContent(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.White.copy(alpha = 0.20f))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.20f))
                 )
 
                 Box(
@@ -91,10 +90,10 @@ fun ExpenseGroupScreenContent(
                         .align(Alignment.CenterStart)
                         .padding(start = 16.dp)
                         .clip(RoundedCornerShape(22.dp))
-                        .background(Color.White.copy(alpha = 0.78f))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
                         .border(
                             width = 1.dp,
-                            color = Color.White.copy(alpha = 0.65f),
+                            color =MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
                             shape = RoundedCornerShape(22.dp)
                         )
                         .padding(horizontal = 18.dp, vertical = 12.dp)
@@ -104,14 +103,14 @@ fun ExpenseGroupScreenContent(
                             text = UIConstants.GROUPS_SCREEN_TITLE,
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 30.sp,
-                            color = Color(0xFF1F3A28)
+                            color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Text(
                             text = UIConstants.GROUPS_SCREEN_SUBTITLE,
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF5F6B60)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

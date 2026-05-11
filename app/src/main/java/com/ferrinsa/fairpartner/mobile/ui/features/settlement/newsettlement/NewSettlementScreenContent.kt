@@ -28,9 +28,6 @@ import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.GeneralTextField
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerPrimary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerSecondary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTertiary
 
 @Composable
 fun NewSettlementScreenContent(
@@ -46,7 +43,7 @@ fun NewSettlementScreenContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(16.dp)
     ) {
         CustomGeneralTopBar(
@@ -68,7 +65,7 @@ fun NewSettlementScreenContent(
                 text = UIConstants.NEW_SETTLEMENT_SCREEN_TITLE,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color(0xFF1F3A28)
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -86,7 +83,7 @@ fun NewSettlementScreenContent(
                 text = UIConstants.NEW_SETTLEMENT_PAY_TO_LABEL,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1F3A28),
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -149,9 +146,9 @@ fun NewSettlementScreenContent(
                         .background(
                             brush = Brush.horizontalGradient(
                                 colors = listOf(
-                                    FairPartnerPrimary,
-                                    FairPartnerSecondary,
-                                    FairPartnerTertiary
+                                    MaterialTheme.colorScheme.primary,
+                                    MaterialTheme.colorScheme.secondary,
+                                    MaterialTheme.colorScheme.tertiary
                                 )
                             ),
                             shape = RoundedCornerShape(18.dp)

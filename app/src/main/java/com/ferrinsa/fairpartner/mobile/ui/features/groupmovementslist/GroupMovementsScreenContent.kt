@@ -50,7 +50,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.sp
@@ -222,7 +222,7 @@ private fun GroupMovementsHeader(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.White.copy(alpha = 0.20f))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.20f))
         )
 
         Row(
@@ -236,10 +236,10 @@ private fun GroupMovementsHeader(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(22.dp))
-                    .background(Color.White.copy(alpha = 0.78f))
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
                     .border(
                         width = 1.dp,
-                        color = Color.White.copy(alpha = 0.65f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
                         shape = RoundedCornerShape(22.dp)
                     )
                     .padding(horizontal = 18.dp, vertical = 12.dp)
@@ -248,7 +248,7 @@ private fun GroupMovementsHeader(
                     text = groupName,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 26.sp,
-                    color = Color(0xFF1F3A28)
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 
@@ -257,12 +257,12 @@ private fun GroupMovementsHeader(
                     onClick = onGroupSettingsClick,
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color.White.copy(alpha = 0.78f))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
                 ) {
                     Icon(
                         imageVector = Icons.Default.Settings,
                         contentDescription = UIConstants.UPDATE_GROUP_BUTTON,
-                        tint = Color(0xFF1F3A28)
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
@@ -272,12 +272,12 @@ private fun GroupMovementsHeader(
                     onClick = { /* TODO: exportar a excel */ },
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color.White.copy(alpha = 0.78f))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
                 ) {
                     Icon(
                         imageVector = Icons.Default.Description,
                         contentDescription = UIConstants.EXPORT_BUTTON,
-                        tint = Color(0xFF1F3A28)
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }

@@ -87,7 +87,7 @@ fun LoginScreenContent(
                 is UiState.Error -> {
                     Text(
                         text = uiState.message,
-                        color = Color.Red
+                        color = MaterialTheme.colorScheme.error
                     )
                 }
 
@@ -114,9 +114,9 @@ fun LoginScreenContent(
                         .background(
                             brush = Brush.horizontalGradient(
                                 colors = listOf(
-                                    FairPartnerPrimary,
-                                    FairPartnerSecondary,
-                                    FairPartnerTertiary
+                                    MaterialTheme.colorScheme.primary,
+                                    MaterialTheme.colorScheme.secondary,
+                                    MaterialTheme.colorScheme.tertiary
                                 )
                             ),
                             shape = RoundedCornerShape(24.dp)
