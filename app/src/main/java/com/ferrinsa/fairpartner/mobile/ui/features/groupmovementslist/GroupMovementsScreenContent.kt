@@ -1,5 +1,8 @@
 package com.ferrinsa.fairpartner.mobile.ui.features.groupmovementslist
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Description
@@ -27,10 +32,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ferrinsa.fairpartner.mobile.R
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
-import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupMovement
 import com.ferrinsa.fairpartner.mobile.domain.model.getMovements
@@ -42,17 +51,7 @@ import com.ferrinsa.fairpartner.mobile.ui.components.cards.ExpenseCard
 import com.ferrinsa.fairpartner.mobile.ui.components.cards.SettlementCard
 import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
 import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.sp
-import com.ferrinsa.fairpartner.mobile.R
+import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -133,6 +132,91 @@ fun GroupMovementsScreenContent(
             }
         }
     }
+}
+
+@Composable
+private fun GroupMovementsHeader(
+    groupName: String,
+    onGroupSettingsClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(120.dp)
+            .clip(RoundedCornerShape(24.dp))
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.img_background_title_expense),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.20f))
+        )
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(horizontal = 16.dp)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
+                        shape = RoundedCornerShape(22.dp)
+                    )
+                    .padding(horizontal = 18.dp, vertical = 12.dp)
+            ) {
+                Text(
+                    text = groupName,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 26.sp,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+
+            Row {
+                IconButton(
+                    onClick = onGroupSettingsClick,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = UIConstants.UPDATE_GROUP_BUTTON,
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                IconButton(
+                    onClick = { /* TODO: exportar a excel */ },
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Description,
+                        contentDescription = UIConstants.EXPORT_BUTTON,
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+    }
+
 }
 
 @Composable
@@ -223,89 +307,4 @@ fun MovementsContent(
 
         Spacer(modifier = Modifier.height(16.dp))
     }
-}
-
-@Composable
-private fun GroupMovementsHeader(
-    groupName: String,
-    onGroupSettingsClick: () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(120.dp)
-            .clip(RoundedCornerShape(24.dp))
-    ) {
-        Image(
-            painter = painterResource(id = R.drawable.img_background_title_expense),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
-
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.20f))
-        )
-
-        Row(
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .padding(horizontal = 16.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
-                    .border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
-                        shape = RoundedCornerShape(22.dp)
-                    )
-                    .padding(horizontal = 18.dp, vertical = 12.dp)
-            ) {
-                Text(
-                    text = groupName,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 26.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-
-            Row {
-                IconButton(
-                    onClick = onGroupSettingsClick,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = UIConstants.UPDATE_GROUP_BUTTON,
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                IconButton(
-                    onClick = { /* TODO: exportar a excel */ },
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Description,
-                        contentDescription = UIConstants.EXPORT_BUTTON,
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
-        }
-    }
-
 }
