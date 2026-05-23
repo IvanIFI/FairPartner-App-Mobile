@@ -18,6 +18,7 @@ import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
+import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 
 @Composable
 fun SettlementCard(
@@ -107,7 +108,7 @@ fun SettlementCard(
             }
 
             Text(
-                text = "%.2f€".format(settlement.amount),
+                text = UtilsUI.formatEuro(settlement.amount),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.primary
@@ -128,7 +129,7 @@ fun SettlementCardPreview() {
                 fromUser = GroupUser(1, "Ivan"),
                 toUser = GroupUser(2, "Eva"),
                 amount = 20.0,
-                createdDate = "24-04-2026"
+                createdDate = "24-04-2026T12:30:00Z"
             )
         )
     }

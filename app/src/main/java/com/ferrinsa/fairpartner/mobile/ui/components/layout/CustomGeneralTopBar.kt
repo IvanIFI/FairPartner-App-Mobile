@@ -35,7 +35,7 @@ fun CustomGeneralTopBar(
             IconButton(onClick = onBackClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Volver"
+                    contentDescription = UIConstants.BACK_BUTTON_DESCRIPTION
                 )
             }
         },

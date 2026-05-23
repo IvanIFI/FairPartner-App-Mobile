@@ -7,6 +7,7 @@ import com.ferrinsa.fairpartner.mobile.domain.model.Balance
 import com.ferrinsa.fairpartner.mobile.domain.model.Expense
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupUser
+import com.ferrinsa.fairpartner.mobile.domain.model.Payer
 import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
 import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
@@ -47,24 +48,36 @@ fun ExpenseScreenPreview() {
                             name = "Gasolina",
                             description = "Viaje fin de semana",
                             icon = null,
-                            createdDate = "2026-03-27",
-                            amount = 50.0
+                            createdDate = "2026-03-27T12:30:00Z",
+                            amount = 50.0,
+                            payer = Payer(
+                                id = 1,
+                                name = "Ivan"
+                            )
                         ),
                         Expense(
                             id = 2,
                             name = "Supermercado",
                             description = "Compra semanal",
                             icon = null,
-                            createdDate = "2026-03-26",
-                            amount = 60.0
+                            createdDate = "2026-03-26T12:30:00Z",
+                            amount = 60.0,
+                            payer = Payer(
+                                id = 2,
+                                name = "Eva"
+                            )
                         ),
                         Expense(
                             id = 3,
                             name = "Cena",
                             description = "Restaurante",
                             icon = null,
-                            createdDate = "2026-03-25",
-                            amount = 42.5
+                            createdDate = "2026-03-25T12:30:00Z",
+                            amount = 42.5,
+                            payer = Payer(
+                                id = 2,
+                                name = "Eva"
+                            )
                         )
                     ),
                     settlements = listOf(
@@ -80,7 +93,7 @@ fun ExpenseScreenPreview() {
                                 name = "Eva"
                             ),
                             amount = 20.0,
-                            createdDate = "2026-03-28"
+                            createdDate = "2026-03-28T12:30:00Z"
                         ),
                         Settlement(
                             id = 2,
@@ -94,7 +107,7 @@ fun ExpenseScreenPreview() {
                                 name = "Ivan"
                             ),
                             amount = 15.0,
-                            createdDate = "2026-03-26"
+                            createdDate = "2026-03-26T12:30:00Z"
                         )
                     ),
                     balances = listOf(

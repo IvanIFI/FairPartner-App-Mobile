@@ -7,6 +7,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseShareDetail
+import com.ferrinsa.fairpartner.mobile.domain.model.Payer
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.dialogs.ConfirmDeleteDialog
 import com.ferrinsa.fairpartner.mobile.ui.components.feedback.ErrorContent
@@ -74,12 +75,15 @@ fun ExpenseDetailScreenContentPreview() {
                 name = "Gasolina",
                 description = "Viaje",
                 icon = "default_icon",
-                createdDate = "2026-04-24",
+                createdDate = "2026-04-24T12:30:00Z",
                 amount = 50.0,
-                payerId = 2,
+                payer = Payer(
+                    id = 2,
+                    name = "eva"
+                ),
                 expenseShares = listOf(
-                    ExpenseShareDetail(1, "ivan@example.com", 20.0),
-                    ExpenseShareDetail(2, "eva@example.com", 30.0)
+                    ExpenseShareDetail(1, "ivan", 20.0),
+                    ExpenseShareDetail(2, "eva        ", 30.0)
                 )
             ),
             onBackClick = {},

@@ -75,7 +75,7 @@ fun SettlementDetailScreenContentPreview() {
                 fromUser = GroupUser(1, "Ivan"),
                 toUser = GroupUser(2, "Eva"),
                 amount = 20.0,
-                createdDate = "2026-04-24"
+                createdDate = "2026-04-24T12:30:00Z"
             ),
             onBackClick = {},
             onEditClick = {},

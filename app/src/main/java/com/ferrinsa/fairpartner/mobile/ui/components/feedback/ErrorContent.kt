@@ -34,7 +34,7 @@ fun ErrorContent(
 
         Icon(
             imageVector = Icons.Default.ErrorOutline,
-            contentDescription = "Error",
+            contentDescription = UIConstants.ERROR_ICON_DESCRIPTION,
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.error
         )

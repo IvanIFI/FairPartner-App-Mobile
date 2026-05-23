@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.Expense
+import com.ferrinsa.fairpartner.mobile.domain.model.Payer
 import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 
@@ -88,7 +89,11 @@ fun ExpenseCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
-                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "${UIConstants.EXPENSE_PAYER_LABEL} ${expense.payer?.name ?: "-"}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
 
                     Text(
                         text = expense.description.orEmpty(),
@@ -96,7 +101,7 @@ fun ExpenseCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(3.dp))
 
                     Text(
                         text = expense.createdDate,
@@ -121,7 +126,7 @@ fun ExpenseCard(
                 ) {
 
                     Text(
-                        text = "${expense.amount}€",
+                        text = UtilsUI.formatEuro(expense.amount),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -148,8 +153,9 @@ fun ExpenseCardPreview() {
                 name = "Supermercado",
                 description = "Compra semanal",
                 icon = null,
-                createdDate = "2026-04-24",
-                amount = 45.75
+                createdDate = "2026-04-24T12:30:00Z",
+                amount = 45.75,
+                payer = Payer(1, "Ivan")
             )
         )
     }

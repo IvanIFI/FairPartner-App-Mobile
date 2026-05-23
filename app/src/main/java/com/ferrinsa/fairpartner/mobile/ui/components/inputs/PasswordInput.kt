@@ -15,7 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
+import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTheme
 
 @Composable
 fun PasswordInput(
@@ -28,7 +31,7 @@ fun PasswordInput(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text("Password") },
+        label = { Text(UIConstants.PASSWORD_INPUT_LABEL) },
         singleLine = true,
         shape = RoundedCornerShape(24.dp),
 
@@ -49,4 +52,15 @@ fun PasswordInput(
             }
         }
     )
+}
+
+@Preview(showBackground = true , apiLevel = 33 )
+@Composable
+fun PasswordInputPreview() {
+    FairPartnerTheme {
+        PasswordInput(
+            value = "password123",
+            onValueChange = {}
+        )
+    }
 }
