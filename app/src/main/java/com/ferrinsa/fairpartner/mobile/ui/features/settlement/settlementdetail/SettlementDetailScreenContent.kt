@@ -19,6 +19,7 @@ import com.ferrinsa.fairpartner.mobile.domain.model.Settlement
 import com.ferrinsa.fairpartner.mobile.ui.components.buttons.DeleteButton
 import com.ferrinsa.fairpartner.mobile.ui.components.buttons.PrimaryButton
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
+import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 
 @Composable
 fun SettlementDetailScreenContent(
@@ -123,7 +124,7 @@ fun SettlementDetailScreenContent(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "%.2f€".format(settlement.amount),
+            text = UtilsUI.formatEuro(settlement.amount),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface
@@ -141,7 +142,7 @@ fun SettlementDetailScreenContent(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = settlement.createdDate,
+            text = UtilsUI.formatDate(settlement.createdDate),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

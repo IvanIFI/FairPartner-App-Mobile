@@ -13,6 +13,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import com.ferrinsa.fairpartner.mobile.core.constants.DefaultConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 object UtilsUI {
 
@@ -30,7 +33,7 @@ object UtilsUI {
                             fontWeight = FontWeight.Bold
                         )
                     ) {
-                        append("%.2f€".format(balance))
+                        append(formatEuro(balance))
                     }
                 }
 
@@ -43,7 +46,7 @@ object UtilsUI {
                             fontWeight = FontWeight.Bold
                         )
                     ) {
-                        append("%.2f€".format(-balance))
+                        append(formatEuro(-balance))
                     }
                 }
 
@@ -69,5 +72,18 @@ object UtilsUI {
         }
     }
 
+    fun formatDate(date: String): String {
+        val instant = Instant.parse(date)
+
+        val zonedDateTime = instant
+            .atZone(ZoneId.systemDefault())
+
+        val formatter = DateTimeFormatter.ofPattern("dd MMM yyyy - HH:mm")
+        return zonedDateTime.format(formatter)
+    }
+
+    fun formatEuro(amount: Double): String {
+        return "%.2f€".format(amount)
+    }
 
 }

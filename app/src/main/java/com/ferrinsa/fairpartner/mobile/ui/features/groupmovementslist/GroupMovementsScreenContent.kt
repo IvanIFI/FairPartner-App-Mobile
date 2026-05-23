@@ -35,8 +35,6 @@ import com.ferrinsa.fairpartner.mobile.domain.model.ExpensesAndBalance
 import com.ferrinsa.fairpartner.mobile.domain.model.GroupMovement
 import com.ferrinsa.fairpartner.mobile.domain.model.getMovements
 import com.ferrinsa.fairpartner.mobile.domain.model.getUserBalance
-import com.ferrinsa.fairpartner.mobile.domain.model.isUserBalanceNegative
-import com.ferrinsa.fairpartner.mobile.domain.model.isUserBalancePositive
 import com.ferrinsa.fairpartner.mobile.domain.model.shouldShowSettle
 import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.cards.EmptyStateContentCard
@@ -84,29 +82,55 @@ fun GroupMovementsScreenContent(
             .fillMaxSize()
             .pullRefresh(pullRefreshState)
     ) {
-        when (uiState) {
-            is UiState.Loading -> LoadingOverlay()
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(5.dp)
+        ) {
+            GroupMovementsHeader(
+                groupName = groupName,
+                onGroupSettingsClick = onGroupSettingsClick
+            )
 
-            is UiState.Error -> {
-                ErrorContent(
-                    message = uiState.message,
-                    onRetry = onLoad
-                )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            when (uiState) {
+                is UiState.Loading -> {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        LoadingOverlay()
+                    }
+                }
+
+                is UiState.Error -> {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                    ) {
+                        ErrorContent(
+                            message = uiState.message,
+                            onRetry = onLoad
+                        )
+                    }
+                }
+
+                is UiState.Success -> {
+                    MovementsContent(
+                        data = uiState.data,
+                        currentUserId = currentUserId,
+                        onSettleClick = onSettleClick,
+                        onExpenseClick = onExpenseClick,
+                        onSettlementClick = onSettlementClick
+                    )
+                }
+
+                else -> {}
             }
-
-            is UiState.Success -> {
-                MovementsContent(
-                    data = uiState.data,
-                    groupName = groupName,
-                    currentUserId = currentUserId,
-                    onSettleClick = onSettleClick,
-                    onGroupSettingsClick = onGroupSettingsClick,
-                    onExpenseClick = onExpenseClick,
-                    onSettlementClick = onSettlementClick
-                )
-            }
-
-            else -> {}
         }
     }
 }
@@ -114,10 +138,8 @@ fun GroupMovementsScreenContent(
 @Composable
 fun MovementsContent(
     data: ExpensesAndBalance,
-    groupName: String,
     currentUserId: Long?,
     onSettleClick: () -> Unit,
-    onGroupSettingsClick: () -> Unit,
     onExpenseClick: (Long) -> Unit,
     onSettlementClick: (Long) -> Unit
 ) {
@@ -130,10 +152,6 @@ fun MovementsContent(
             .fillMaxSize()
             .padding(5.dp)
     ) {
-        GroupMovementsHeader(
-            groupName = groupName,
-            onGroupSettingsClick = onGroupSettingsClick
-        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -177,15 +195,21 @@ fun MovementsContent(
                     items(movements) { movement ->
                         when (movement) {
                             is GroupMovement.ExpenseMovement -> {
+                                val formattedExpense = movement.expense.copy(
+                                    createdDate = UtilsUI.formatDate(movement.expense.createdDate)
+                                )
                                 ExpenseCard(
-                                    expense = movement.expense,
+                                    expense = formattedExpense,
                                     onClick = { onExpenseClick(movement.expense.id) }
                                 )
                             }
 
                             is GroupMovement.SettlementMovement -> {
+                                val formattedSettlement = movement.settlement.copy(
+                                    createdDate = UtilsUI.formatDate(movement.settlement.createdDate)
+                                )
                                 SettlementCard(
-                                    settlement = movement.settlement,
+                                    settlement = formattedSettlement,
                                     onClick = {
                                         onSettlementClick(movement.settlement.id)
                                     }

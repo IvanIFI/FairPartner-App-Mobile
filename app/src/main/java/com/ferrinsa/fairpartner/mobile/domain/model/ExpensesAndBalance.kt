@@ -1,5 +1,7 @@
 package com.ferrinsa.fairpartner.mobile.domain.model
 
+import java.time.Instant
+
 data class ExpensesAndBalance(
     val expenses: List<Expense>,
     val settlements: List<Settlement> = emptyList(),
@@ -25,6 +27,14 @@ fun ExpensesAndBalance.shouldShowSettle(userId: Long): Boolean {
 
 fun ExpensesAndBalance.getMovements(): List<GroupMovement> {
     return (expenses.map { GroupMovement.ExpenseMovement(it) } +
-            settlements.map { GroupMovement.SettlementMovement(it) }
-            ).sortedByDescending { it.createdDate }
+            settlements.map { GroupMovement.SettlementMovement(it) })
+        .sortedByDescending { movement ->
+            when (movement) {
+                is GroupMovement.ExpenseMovement ->
+                    Instant.parse(movement.expense.createdDate)
+
+                is GroupMovement.SettlementMovement ->
+                    Instant.parse(movement.settlement.createdDate)
+            }
+        }
 }
