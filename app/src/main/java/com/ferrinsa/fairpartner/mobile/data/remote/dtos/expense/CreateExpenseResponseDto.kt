@@ -16,6 +16,6 @@ data class CreateExpenseResponseDto(
 
 data class ExpenseShareResponseDto(
     val userId: Long,
-    val email: String,
+    val name: String,
     val amount: Double
 )

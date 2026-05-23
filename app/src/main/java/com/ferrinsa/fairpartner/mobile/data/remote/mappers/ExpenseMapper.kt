@@ -4,9 +4,11 @@ import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.CreateExpenseRes
 import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.ExpenseDetailResponseDto
 import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.ExpenseShareResponseDto
 import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.ExpenseSummaryResponseDTO
+import com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense.PayerDto
 import com.ferrinsa.fairpartner.mobile.domain.model.Expense
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseDetail
 import com.ferrinsa.fairpartner.mobile.domain.model.ExpenseShareDetail
+import com.ferrinsa.fairpartner.mobile.domain.model.Payer
 
 fun ExpenseSummaryResponseDTO.toDomain(): Expense {
     return Expense(
@@ -15,7 +17,8 @@ fun ExpenseSummaryResponseDTO.toDomain(): Expense {
         description = description,
         icon = icon,
         createdDate = createdDate,
-        amount = amount
+        amount = amount,
+        payer = payer.toDomain()
     )
 }
 
@@ -26,7 +29,8 @@ fun CreateExpenseResponseDto.toDomain(): Expense {
         description = description,
         icon = icon,
         createdDate = createdDate,
-        amount = amount
+        amount = amount,
+        payer = null
     )
 }
 
@@ -38,7 +42,7 @@ fun ExpenseDetailResponseDto.toDomain(): ExpenseDetail {
         icon = icon,
         createdDate = createdDate,
         amount = amount,
-        payerId = payerId,
+        payer = payer.toDomain(),
         expenseShares = expenseShares.map { it.toDomain() }
     )
 }
@@ -46,7 +50,14 @@ fun ExpenseDetailResponseDto.toDomain(): ExpenseDetail {
 fun ExpenseShareResponseDto.toDomain(): ExpenseShareDetail {
     return ExpenseShareDetail(
         userId = userId,
-        email = email,
+        name = name,
         amount = amount
+    )
+}
+
+fun PayerDto.toDomain(): Payer {
+    return Payer(
+        id = id,
+        name = name
     )
 }
