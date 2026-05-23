@@ -33,9 +33,6 @@ import com.ferrinsa.fairpartner.mobile.ui.common.UiState
 import com.ferrinsa.fairpartner.mobile.ui.components.feedback.LoadingOverlay
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.EmailInput
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.PasswordInput
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerPrimary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerSecondary
-import com.ferrinsa.fairpartner.mobile.ui.theme.FairPartnerTertiary
 
 
 @Composable

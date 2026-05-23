@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ferrinsa.fairpartner.mobile.core.constants.DefaultConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.ErrorConstants
+import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.StateConstants
 import com.ferrinsa.fairpartner.mobile.core.constants.ValidationConstants
 import com.ferrinsa.fairpartner.mobile.domain.model.User
@@ -18,9 +19,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import retrofit2.HttpException
-import javax.inject.Inject
-import com.ferrinsa.fairpartner.mobile.core.constants.LogConstants
 import timber.log.Timber
+import javax.inject.Inject
 
 @HiltViewModel
 class NewExpenseViewModel @Inject constructor(

@@ -1,7 +1,12 @@
 package com.ferrinsa.fairpartner.mobile.di
 
+import com.ferrinsa.fairpartner.mobile.BuildConfig
 import com.ferrinsa.fairpartner.mobile.core.constants.ApiConstants
 import com.ferrinsa.fairpartner.mobile.data.remote.api.AuthApi
+import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseApi
+import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseGroupApi
+import com.ferrinsa.fairpartner.mobile.data.remote.api.SettlementApi
+import com.ferrinsa.fairpartner.mobile.data.remote.interceptor.AuthInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -12,11 +17,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import timber.log.Timber
 import javax.inject.Singleton
-import com.ferrinsa.fairpartner.mobile.BuildConfig
-import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseApi
-import com.ferrinsa.fairpartner.mobile.data.remote.api.ExpenseGroupApi
-import com.ferrinsa.fairpartner.mobile.data.remote.api.SettlementApi
-import com.ferrinsa.fairpartner.mobile.data.remote.interceptor.AuthInterceptor
 
 @Module
 @InstallIn(SingletonComponent::class)

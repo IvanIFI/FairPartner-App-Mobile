@@ -1,7 +1,5 @@
 package com.ferrinsa.fairpartner.mobile.data.remote.dtos.expense
 
-import com.ferrinsa.fairpartner.mobile.domain.model.Payer
-
 data class ExpenseDetailResponseDto(
     val id: Long,
     val expenseGroupName: String,

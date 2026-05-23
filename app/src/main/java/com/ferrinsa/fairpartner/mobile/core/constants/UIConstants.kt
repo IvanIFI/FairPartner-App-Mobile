@@ -10,6 +10,7 @@ object UIConstants {
     const val APP_LOGO_DESCRIPTION = "Logo"
     const val CURRENCY_TEXT = "Euros:"
     const val CURRENCY_LABEL_SUFFIX = "(€)"
+    const val BACK_BUTTON_DESCRIPTION = "Volver"
 
     // TOP BARS
     const val TOPBAR_ACCOUNT = "Cuenta"
@@ -27,13 +28,22 @@ object UIConstants {
     // BUTTONS
     const val LOGIN_BUTTON_TEXT = "Login"
     const val SIGN_UP_TEXT = "Regístrate"
+
     const val NEW_GROUP_CREATE_BUTTON = "Crear grupo"
     const val NEW_SETTLEMENT_BUTTON = "Liquidar"
     const val NEW_SETTLEMENT_CREATE_BUTTON = "Crear liquidación"
+
     const val CONFIG_PAYER_BUTTON = "Seleccionar pagador"
     const val CONFIRM_BUTTON_CONFIG_PAYER = "Confirmar"
+
     const val UPDATE_GROUP_BUTTON = "Modificar grupo"
     const val EXPORT_BUTTON = "Exportar"
+
+    const val DIALOG_CONFIRM_BUTTON = "Confirmar"
+    const val DIALOG_CANCEL_BUTTON = "Cancelar"
+
+    const val CONFIRM_BUTTON_DIALOG = "Ok"
+    const val ERROR_CONTENT_BUTTON = "Reintentar"
 
     // DETAIL SCREEN ACTION BUTTONS
     const val GROUP_DETAIL_EDIT_BUTTON = "Editar grupo"
@@ -55,6 +65,9 @@ object UIConstants {
     const val FAB_NEW_EXPENSE = "Nuevo gasto"
 
     // INPUT LABELS
+    const val EMAIL_INPUT_LABEL = "Email"
+    const val PASSWORD_INPUT_LABEL = "Password"
+
     const val NEW_GROUP_NAME_LABEL = "Nombre"
     const val NEW_GROUP_DESCRIPTION_LABEL = "Descripción"
 
@@ -72,6 +85,8 @@ object UIConstants {
     const val EXPENSE_DETAIL_NAME_LABEL = "Nombre"
     const val EXPENSE_DETAIL_DESCRIPTION_LABEL = "Descripción"
     const val EXPENSE_DETAIL_TOTAL_LABEL = "Total"
+    const val EXPENSE_DETAIL_DATE_LABEL = "Fecha"
+    const val EXPENSE_PAYER_LABEL = "Pagado por"
 
     const val SETTLEMENT_DETAIL_AMOUNT_LABEL = "Importe"
     const val SETTLEMENT_DETAIL_DATE_LABEL = "Fecha"
@@ -81,13 +96,16 @@ object UIConstants {
     const val GROUPS_SCREEN_SUBTITLE = "Gestiona tus grupos de gastos"
 
     const val NEW_GROUP_SCREEN_TITLE = "Crea un grupo"
-    const val NEW_GROUP_SCREEN_SUBTITLE = "Organiza gastos compartidos de forma sencilla."
+    const val NEW_GROUP_SCREEN_SUBTITLE =
+        "Organiza gastos compartidos de forma sencilla."
 
     const val NEW_EXPENSE_SCREEN_TITLE = "Nuevo gasto"
-    const val NEW_EXPENSE_SCREEN_SUBTITLE = "Añade un gasto y configura cómo se reparte entre los miembros."
+    const val NEW_EXPENSE_SCREEN_SUBTITLE =
+        "Añade un gasto y configura cómo se reparte entre los miembros."
 
     const val NEW_SETTLEMENT_SCREEN_TITLE = "Nueva liquidación"
-    const val NEW_SETTLEMENT_SCREEN_SUBTITLE = "Registra un pago para ajustar el balance del grupo."
+    const val NEW_SETTLEMENT_SCREEN_SUBTITLE =
+        "Registra un pago para ajustar el balance del grupo."
 
     // SECTIONS / TITLES
     const val GROUP_CARD = "Grupo"
@@ -107,35 +125,48 @@ object UIConstants {
 
     // ICON DESCRIPTIONS
     const val EXPENSE_CARD_ICON_DESCRIPTION = "Icono gasto"
+    const val ERROR_ICON_DESCRIPTION = "Error"
 
     // DIALOGS
     const val ERROR_TITLE_DIALOG = "Ha ocurrido un error"
-    const val CONFIRM_BUTTON_DIALOG = "Ok"
-    const val ERROR_CONTENT_BUTTON = "Reintentar"
 
     const val DELETE_GROUP_DIALOG_TITLE = "Eliminar grupo"
-    const val DELETE_GROUP_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este grupo?"
+    const val DELETE_GROUP_DIALOG_MESSAGE =
+        "¿Seguro que quieres eliminar este grupo?"
 
     const val DELETE_EXPENSE_DIALOG_TITLE = "Eliminar gasto"
-    const val DELETE_EXPENSE_DIALOG_MESSAGE = "¿Seguro que quieres eliminar este gasto?"
+    const val DELETE_EXPENSE_DIALOG_MESSAGE =
+        "¿Seguro que quieres eliminar este gasto?"
 
     const val DELETE_SETTLEMENT_DIALOG_TITLE = "Eliminar liquidación"
-    const val DELETE_SETTLEMENT_DIALOG_MESSAGE = "¿Seguro que quieres eliminar esta liquidación?"
+    const val DELETE_SETTLEMENT_DIALOG_MESSAGE =
+        "¿Seguro que quieres eliminar esta liquidación?"
 
     // PAYER SHEET
     const val SELECT_PAYER_TITLE = "Seleccionar pagador"
     const val SELECT_PAY_TYPE_TITLE = "Tipo de reparto"
+
     const val EQUAL_TYPE_PAY = "A partes iguales"
     const val MANUAL_TYPE_PAY = "Manual"
 
+    const val PAYER_SUMMARY_TITLE = "Resumen del gasto"
+    const val PAYER_SUMMARY_PAYER_LABEL = "Pagador"
+    const val PAYER_SUMMARY_SPLIT_LABEL = "Reparto"
+    const val PAYER_SUMMARY_NOT_SELECTED = "Sin seleccionar"
+    const val PAYER_SUMMARY_MANUAL_AMOUNTS_LABEL = "Cantidades"
+
     // EMPTY STATE
     val EMPTY_STATE_ICON = Icons.Default.EmojiPeople
+
     const val EMPTY_GROUPS_TITLE = "Todavía no tienes grupos"
-    const val EMPTY_GROUPS_MESSAGE = "Crea tu primer grupo para empezar a compartir gastos"
+    const val EMPTY_GROUPS_MESSAGE =
+        "Crea tu primer grupo para empezar a compartir gastos"
+
     const val EMPTY_MOVEMENTS_TITLE = "Todavía no hay movimientos"
     const val EMPTY_MOVEMENTS_MESSAGE = "Añade un gasto para empezar"
 
     // SEARCH
     const val SEARCH_PLACEHOLDER = "Buscar..."
     const val SEARCH_ICON_DESCRIPTION = "Buscar"
+    
 }
