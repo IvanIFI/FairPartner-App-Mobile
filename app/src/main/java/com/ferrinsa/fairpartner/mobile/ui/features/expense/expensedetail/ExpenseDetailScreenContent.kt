@@ -72,8 +72,6 @@ fun ExpenseDetailScreenContent(
             color = MaterialTheme.colorScheme.primary
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
-
         Text(
             text = expense.name,
             style = MaterialTheme.typography.headlineSmall,
@@ -81,7 +79,22 @@ fun ExpenseDetailScreenContent(
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(
+            text = UIConstants.EXPENSE_PAYER_LABEL,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary
+        )
+
+        Text(
+            text = expense.payer.name,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
 
         Text(
             text = UIConstants.EXPENSE_DETAIL_DESCRIPTION_LABEL,
@@ -89,9 +102,7 @@ fun ExpenseDetailScreenContent(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
+        
         Text(
             text = expense.description.orEmpty(),
             style = MaterialTheme.typography.bodyLarge,
@@ -99,7 +110,7 @@ fun ExpenseDetailScreenContent(
             lineHeight = 24.sp
         )
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(15.dp))
 
         Text(
             text = UIConstants.EXPENSE_DETAIL_TOTAL_LABEL,
@@ -108,16 +119,29 @@ fun ExpenseDetailScreenContent(
             color = MaterialTheme.colorScheme.primary
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
-
         Text(
-            text = "${expense.amount}€",
+            text = UtilsUI.formatEuro(expense.amount),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(5.dp))
+
+        Text(
+            text = UIConstants.EXPENSE_DETAIL_DATE_LABEL,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary
+        )
+
+        Text(
+            text = UtilsUI.formatDate(expense.createdDate),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
 
         Text(
             text = UIConstants.EXPENSE_DETAIL_SPLIT_TITLE,
@@ -125,8 +149,6 @@ fun ExpenseDetailScreenContent(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
-
-        Spacer(modifier = Modifier.height(12.dp))
 
         expense.expenseShares.forEach { share ->
             Row(
@@ -153,7 +175,7 @@ fun ExpenseDetailScreenContent(
                 Spacer(modifier = Modifier.width(12.dp))
 
                 Text(
-                    text = share.email,
+                    text = share.name,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -161,7 +183,7 @@ fun ExpenseDetailScreenContent(
                 )
 
                 Text(
-                    text = "${share.amount}€",
+                    text = UtilsUI.formatEuro(share.amount),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface

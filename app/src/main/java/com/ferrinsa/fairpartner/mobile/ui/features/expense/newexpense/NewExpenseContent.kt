@@ -1,5 +1,6 @@
 package com.ferrinsa.fairpartner.mobile.ui.features.expense.newexpense
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -15,15 +16,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ferrinsa.fairpartner.mobile.core.constants.UIConstants
+import com.ferrinsa.fairpartner.mobile.domain.model.User
 import com.ferrinsa.fairpartner.mobile.ui.components.inputs.GeneralTextField
 import com.ferrinsa.fairpartner.mobile.ui.components.layout.CustomGeneralTopBar
-
+import com.ferrinsa.fairpartner.mobile.ui.utils.UtilsUI
 
 @Composable
 fun NewExpenseScreenContent(
     title: String,
     description: String,
     amount: String,
+    selectedPayerName: String?,
+    splitType: SplitType,
+    users: List<User>,
+    manualAmounts: Map<Long, String>,
     onTitleChange: (String) -> Unit,
     onDescriptionChange: (String) -> Unit,
     onAmountChange: (String) -> Unit,
@@ -53,7 +59,7 @@ fun NewExpenseScreenContent(
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(56.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
                 text = UIConstants.NEW_EXPENSE_SCREEN_TITLE,
@@ -71,7 +77,7 @@ fun NewExpenseScreenContent(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             GeneralTextField(
                 value = title,
@@ -95,6 +101,19 @@ fun NewExpenseScreenContent(
                 value = amount,
                 onValueChange = onAmountChange,
                 label = UIConstants.NEW_EXPENSE_AMOUNT_LABEL
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            PayerSummaryCard(
+                payerName = selectedPayerName,
+                splitType = splitType,
+                splitTypeText = when (splitType) {
+                    SplitType.EQUAL -> UIConstants.EQUAL_TYPE_PAY
+                    SplitType.MANUAL -> UIConstants.MANUAL_TYPE_PAY
+                },
+                users = users,
+                manualAmounts = manualAmounts
             )
 
             if (formError != null) {
@@ -149,5 +168,103 @@ fun NewExpenseScreenContent(
             }
         }
     }
+}
 
+@Composable
+private fun PayerSummaryCard(
+    payerName: String?,
+    splitType: SplitType,
+    splitTypeText: String?,
+    users: List<User>,
+    manualAmounts: Map<Long, String>
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+        ),
+        color = MaterialTheme.colorScheme.surface
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp)
+        ) {
+            Text(
+                text = UIConstants.PAYER_SUMMARY_TITLE,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = UIConstants.PAYER_SUMMARY_PAYER_LABEL,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = payerName ?: UIConstants.PAYER_SUMMARY_NOT_SELECTED,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = UIConstants.PAYER_SUMMARY_SPLIT_LABEL,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = splitTypeText ?: UIConstants.PAYER_SUMMARY_NOT_SELECTED,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+
+            if (splitType == SplitType.MANUAL && manualAmounts.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Text(
+                    text = UIConstants.PAYER_SUMMARY_MANUAL_AMOUNTS_LABEL,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    users.forEach { user ->
+                        val userAmount = manualAmounts[user.id]
+
+                        if (!userAmount.isNullOrBlank()) {
+                            Text(
+                                text = "${user.name}: ${UtilsUI.formatEuro(
+                                    userAmount.toDoubleOrNull() ?: 0.0)}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

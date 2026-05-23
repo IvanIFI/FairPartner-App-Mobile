@@ -50,6 +50,12 @@ fun NewExpenseScreen(
             title = viewModel.title,
             description = viewModel.description,
             amount = viewModel.amount,
+            selectedPayerName = viewModel.users
+                .firstOrNull { it.id == viewModel.selectedUserId }
+                ?.name,
+            splitType = viewModel.splitType,
+            users = viewModel.users,
+            manualAmounts = viewModel.manualAmounts,
             onTitleChange = viewModel::onTitleChange,
             onDescriptionChange = viewModel::onDescriptionChange,
             onAmountChange = viewModel::onExpenseAmountChange,
@@ -95,13 +101,17 @@ fun NewExpensePreview() {
             title = "",
             description = "",
             amount = "",
+            selectedPayerName = "Ivan",
+            splitType = SplitType.EQUAL,
             onTitleChange = {},
             onDescriptionChange = {},
             onAmountChange = {},
             onSubmit = {},
             onBackClick = {},
             onSelectPayerClick = {},
-            formError = "Error de ejemplo"
+            formError = "Error de ejemplo",
+            users = emptyList(),
+            manualAmounts = emptyMap(),
         )
     }
 }
